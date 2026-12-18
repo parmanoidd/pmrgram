@@ -209,7 +209,6 @@ label.lbl{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px;font-
 .list-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .list-right{text-align:right;font-size:11px;color:var(--muted);flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 
-/* ===== Переключатель косметики ===== */
 .chip-btn{
   padding:5px 10px;border-radius:4px;border:1px solid var(--line);
   background:var(--surface);color:var(--text);font-size:12px;font-weight:600;
@@ -270,7 +269,6 @@ body.theme-theme_night .msg.mine .msg-meta{color:#c0d4e8}
 }
 .react-pill.mine{background:var(--vk);border-color:var(--vk-dark);color:#fff;font-weight:700}
 
-/* Фиксированная высота строки «печатает…» — 0 прыжков */
 .typing-bar{
   flex-shrink:0;height:22px;padding:0 12px;display:flex;align-items:center;
   font-size:11.5px;color:var(--muted);background:var(--surface);border-top:1px solid var(--line2);
@@ -295,7 +293,7 @@ body.theme-theme_night .msg.mine .msg-meta{color:#c0d4e8}
 }
 .scroll-down.show{display:grid;place-items:center}
 
-/* ===== Стикеры и меню ===== */
+/* ===== Стикеры, контекстное меню и модалки ===== */
 .sticker-drawer{
   flex-shrink:0;border-top:1px solid var(--line);background:var(--surface);
   max-height:210px;overflow-y:auto;padding:8px;
@@ -303,14 +301,15 @@ body.theme-theme_night .msg.mine .msg-meta{color:#c0d4e8}
 .sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
 .stk-cell{
   border:1px solid var(--line);border-radius:4px;background:var(--card);padding:4px;
-  cursor:pointer;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;
+  cursor:pointer;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;position:relative;
 }
 .stk-cell:hover{border-color:var(--vk)}
+.stk-cell.editable{outline:1.5px dashed rgba(198,40,40,.45);outline-offset:-3px}
 .stk-cell img,.stk-cell video{max-width:100%;max-height:100%;object-fit:contain}
 
 .ctx-menu{
   position:fixed;z-index:100;background:var(--card);border:1px solid var(--line);
-  border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.24);padding:6px;min-width:190px;
+  border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.24);padding:6px;min-width:195px;
 }
 .ctx-reacts{display:flex;gap:4px;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid var(--line2);justify-content:space-between}
 .ctx-reacts button{border:0;background:transparent;font-size:18px;cursor:pointer;padding:2px 4px;border-radius:4px}
@@ -321,6 +320,21 @@ body.theme-theme_night .msg.mine .msg-meta{color:#c0d4e8}
 }
 .ctx-item:hover{background:var(--hover)}
 .ctx-item.danger{color:var(--red)}
+
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:150;
+  display:grid;place-items:center;padding:16px;
+}
+.modal{
+  width:100%;max-width:390px;background:var(--card);border:1px solid var(--line);
+  border-radius:6px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.3);
+}
+.modal h3{
+  margin:0 0 10px;font-size:15px;display:flex;align-items:center;justify-content:space-between;
+}
+.modal .close{
+  border:0;background:transparent;font-size:16px;color:var(--muted);cursor:pointer;padding:2px 6px;
+}
 
 /* ===== Карта ===== */
 #mapBox{width:100%;height:320px;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
@@ -485,21 +499,18 @@ const COSMETIC_DEFAULTS = {
   badge: { id:'none', name:'Без значка' }
 };
 
-function badgeTagHtml(badgeId){
-  if(badgeId === 'badge_guard') return '<span class="tag red">ГВАРДИЯ</span>';
-  if(badgeId === 'badge_hero') return '<span class="tag gold">ГЕРОЙ ПМР</span>';
+function badgeTagHtml(id){
+  if(id === 'badge_guard') return '<span class="tag red">ГВАРДИЯ</span>';
+  if(id === 'badge_hero') return '<span class="tag gold">ГЕРОЙ ПМР</span>';
   return '';
 }
-
 function getUserFrameClass(u){
   const f = u?.equipped?.frame;
-  if(f && f !== 'none' && u?.inventory?.[f]) return `frame-${f}`;
-  return '';
+  return (f && f !== 'none' && u?.inventory?.[f]) ? `frame-${f}` : '';
 }
 function getUserBadgeHtml(u){
   const b = u?.equipped?.badge;
-  if(b && b !== 'none' && u?.inventory?.[b]) return badgeTagHtml(b);
-  return '';
+  return (b && b !== 'none' && u?.inventory?.[b]) ? badgeTagHtml(b) : '';
 }
 
 function svgUrl(bg, fg, icon, text){
@@ -582,12 +593,16 @@ const fmtDate = ts => {
 };
 const roleName = xp => xp >= 500 ? 'Вождь' : xp >= 220 ? 'Комиссар' : xp >= 90 ? 'Ударник' : 'Гражданин';
 
+function simpleHash(s){
+  let h = 0;
+  for(let i = 0; i < s.length; i++){ h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; }
+  return h;
+}
 function translitNick(nick){
   const map = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
   const clean = nick.trim().toLowerCase().split('').map(c => map[c] ?? c).join('').replace(/[^a-z0-9_.-]/g,'');
-  return clean || ('u' + Math.abs(hashStr(nick)));
+  return clean || ('u' + Math.abs(simpleHash(nick)));
 }
-function hashStr(s){ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return h; }
 const nickToEmail = nick => `${translitNick(nick)}@pmr.ua`;
 
 function addSub(unsub){ if(typeof unsub === 'function') subs.push(unsub); }
@@ -620,6 +635,146 @@ function flashTitle(txt){
   }, 900);
 }
 
+/* ============ МОДАЛЬНЫЕ ОКНА ============ */
+function closeModal(){ document.getElementById('modalBg')?.remove(); }
+function openModal(title, bodyHtml, onMount){
+  closeModal();
+  const bg = document.createElement('div');
+  bg.className = 'modal-bg';
+  bg.id = 'modalBg';
+  bg.innerHTML = `<div class="modal"><h3><span>${esc(title)}</span><button class="close" id="modalCloseBtn">✕</button></h3>${bodyHtml}</div>`;
+  document.body.appendChild(bg);
+  bg.addEventListener('click', e => { if(e.target === bg) closeModal(); });
+  bg.querySelector('#modalCloseBtn').onclick = closeModal;
+  if(onMount) onMount(bg);
+}
+
+function openEditMessageModal(mid){
+  const m = messagesMap[mid];
+  if(!m || m.uid !== uid || !m.text) return;
+  openModal('Редактировать сообщение', `
+    <textarea id="editMsgText" rows="4" maxlength="2500">${esc(m.text)}</textarea>
+    <div class="row" style="margin-top:10px;justify-content:flex-end">
+      <button class="btn sec sm" id="cancelEditMsg">Отмена</button>
+      <button class="btn sm" id="saveEditMsg">Сохранить</button>
+    </div>
+  `, bg => {
+    const ta = bg.querySelector('#editMsgText');
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    bg.querySelector('#cancelEditMsg').onclick = closeModal;
+    bg.querySelector('#saveEditMsg').onclick = async () => {
+      const text = ta.value.trim();
+      if(!text){ toast('Текст не может быть пустым'); return; }
+      if(text === m.text){ closeModal(); return; }
+      await update(ref(db, `messages/${activeCid}/${mid}`), { text: text.slice(0,2500), editedAt: Date.now() });
+      closeModal();
+      toast('Сообщение изменено');
+    };
+  });
+}
+
+function openChatSettingsModal(cid){
+  const ch = chatsMap[cid];
+  if(!ch || ch.owner !== uid || ch.type === 'dm') return;
+  openModal('Настройки чата', `
+    <label class="lbl">Название</label>
+    <input type="text" id="editChatName" maxlength="40" value="${esc(ch.title || '')}" />
+    <label class="lbl">Описание</label>
+    <input type="text" id="editChatDesc" maxlength="120" value="${esc(ch.desc || '')}" />
+    <div class="row" style="margin-top:12px">
+      <button class="btn red sm" id="delChatBtn">🗑 Удалить чат</button>
+      <span class="spacer"></span>
+      <button class="btn sm" id="saveChatBtn">Сохранить</button>
+    </div>
+  `, bg => {
+    bg.querySelector('#saveChatBtn').onclick = async () => {
+      const title = bg.querySelector('#editChatName').value.trim();
+      const desc = bg.querySelector('#editChatDesc').value.trim();
+      if(title.length < 2){ toast('Название минимум 2 символа'); return; }
+      await update(ref(db, `chats/${cid}`), { title: title.slice(0,40), desc: desc.slice(0,120) });
+      updateChatHeaderOnly();
+      closeModal();
+      toast('Чат обновлён');
+    };
+    bg.querySelector('#delChatBtn').onclick = async () => {
+      if(!confirm(`Удалить «${getChatDisplayTitle(cid, ch)}» вместе со всеми сообщениями?`)) return;
+      closeModal();
+      if(activeCid === cid) closeChat();
+      await update(ref(db), {
+        [`chats/${cid}`]: null,
+        [`chatmeta/${cid}`]: null,
+        [`messages/${cid}`]: null,
+        [`typing/${cid}`]: null
+      });
+      toast('Чат удалён');
+    };
+  });
+}
+
+function openPackSettingsModal(pid){
+  const p = packsMap[pid];
+  if(!p || p.owner !== uid) return;
+  openModal('Настройки стикерпака', `
+    <label class="lbl">Название</label>
+    <input type="text" id="editPackName" maxlength="40" value="${esc(p.name || '')}" />
+    <label class="lbl">Описание</label>
+    <input type="text" id="editPackDesc" maxlength="100" value="${esc(p.desc || '')}" />
+    <div class="row" style="margin-top:12px">
+      <button class="btn red sm" id="delPackBtn">🗑 Удалить пак</button>
+      <span class="spacer"></span>
+      <button class="btn sm" id="savePackBtn">Сохранить</button>
+    </div>
+  `, bg => {
+    bg.querySelector('#savePackBtn').onclick = async () => {
+      const name = bg.querySelector('#editPackName').value.trim();
+      const desc = bg.querySelector('#editPackDesc').value.trim();
+      if(name.length < 2){ toast('Название минимум 2 символа'); return; }
+      await update(ref(db, `stickerpacks/${pid}`), { name: name.slice(0,40), desc: desc.slice(0,100) });
+      closeModal();
+      toast('Пак обновлён');
+    };
+    bg.querySelector('#delPackBtn').onclick = async () => {
+      if(!confirm(`Удалить стикерпак «${p.name || 'Пак'}» со всеми стикерами?`)) return;
+      await remove(ref(db, `stickerpacks/${pid}`));
+      if(activeStickerPack === pid) activeStickerPack = 'builtin';
+      closeModal();
+      toast('Пак удалён');
+    };
+  });
+}
+
+function openStickerSettingsModal(pid, sid){
+  const p = packsMap[pid];
+  const s = p?.stickers?.[sid];
+  if(!s || (s.byUid !== uid && p?.owner !== uid)) return;
+  const isVid = String(s.mime||'').startsWith('video/') || /\.webm(\?|$)/i.test(s.url);
+  openModal('Настройки стикера', `
+    <div style="display:grid;place-items:center;padding:8px;background:var(--surface);border-radius:4px;margin-bottom:8px">
+      ${isVid ? `<video src="${esc(s.url)}" autoplay loop muted playsinline style="max-height:140px;max-width:100%"></video>` : `<img src="${esc(s.url)}" style="max-height:140px;max-width:100%;object-fit:contain" referrerpolicy="no-referrer">`}
+    </div>
+    <label class="lbl">Название</label>
+    <input type="text" id="editStkName" maxlength="40" value="${esc(s.name || '')}" />
+    <div class="row" style="margin-top:12px">
+      <button class="btn red sm" id="delStkBtn">🗑 Удалить стикер</button>
+      <span class="spacer"></span>
+      <button class="btn sm" id="saveStkBtn">Сохранить</button>
+    </div>
+  `, bg => {
+    bg.querySelector('#saveStkBtn').onclick = async () => {
+      const name = bg.querySelector('#editStkName').value.trim();
+      await update(ref(db, `stickerpacks/${pid}/stickers/${sid}`), { name: name.slice(0,40) });
+      closeModal();
+      toast('Стикер обновлён');
+    };
+    bg.querySelector('#delStkBtn').onclick = async () => {
+      if(!confirm('Удалить этот стикер?')) return;
+      await remove(ref(db, `stickerpacks/${pid}/stickers/${sid}`));
+      closeModal();
+      toast('Стикер удалён');
+    };
+  });
+}
+
 /* ============ ХРАНИЛИЩЕ ПРОЧИТАННОГО + ЧИСТКА localStorage ============ */
 const readKey = () => `pmr_last_read_${uid}`;
 function getLastReadMap(){
@@ -636,9 +791,7 @@ function pruneLocalStorage(){
   try{
     for(let i = localStorage.length - 1; i >= 0; i--){
       const k = localStorage.key(i);
-      if(k && k.startsWith('pmr_') && !k.startsWith('pmr_last_read_')){
-        localStorage.removeItem(k);
-      }
+      if(k && k.startsWith('pmr_') && !k.startsWith('pmr_last_read_')) localStorage.removeItem(k);
     }
     if(uid && Object.keys(chatsMap).length){
       const m = getLastReadMap();
@@ -653,7 +806,6 @@ function pruneLocalStorage(){
 
 /* ============ ТОЧНОЕ ОПРЕДЕЛЕНИЕ НИКА СОБЕСЕДНИКА ============ */
 function dmId(a, b){ return 'dm_' + [a, b].sort().join('_'); }
-
 function getPeerUid(cid, chat){
   if(!chat && cid) chat = chatsMap[cid];
   if(chat?.type !== 'dm' && !(cid && cid.startsWith('dm_'))) return null;
@@ -667,14 +819,12 @@ function getPeerUid(cid, chat){
   }
   return null;
 }
-
 function resolveNick(targetUid, fallbackNick){
   if(targetUid && usersMap[targetUid]?.nick) return usersMap[targetUid].nick;
   if(targetUid === uid && profile?.nick) return profile.nick;
   if(fallbackNick && String(fallbackNick).trim()) return String(fallbackNick).trim();
   return 'Товарищ';
 }
-
 function getPeerNick(cid, chat){
   if(!chat && cid) chat = chatsMap[cid];
   const peerUid = getPeerUid(cid, chat);
@@ -685,13 +835,11 @@ function getPeerNick(cid, chat){
   if(chat?.title && chat.title !== profile?.nick) return chat.title;
   return 'Товарищ';
 }
-
 function getChatDisplayTitle(cid, chat){
   if(!chat && cid) chat = chatsMap[cid];
   if(chat?.type === 'dm' || (cid && cid.startsWith('dm_'))) return getPeerNick(cid, chat);
   return chat?.title || chatmetaMap[cid]?.name || 'Чат';
 }
-
 function getChatAvatarHtml(cid, chat, sm = false){
   if(!chat && cid) chat = chatsMap[cid];
   const cls = sm ? 'ava sm' : 'ava';
@@ -699,9 +847,8 @@ function getChatAvatarHtml(cid, chat, sm = false){
     const peerUid = getPeerUid(cid, chat);
     const u = peerUid ? usersMap[peerUid] : null;
     const nick = getPeerNick(cid, chat);
-    const frame = getUserFrameClass(u);
     const online = peerUid && presenceMap[peerUid]?.online;
-    return `<div class="${cls} ${frame}">${u?.avatar ? `<img src="${esc(u.avatar)}" referrerpolicy="no-referrer">` : esc(nick.slice(0,2).toUpperCase())}${online ? '<span class="dot-on"></span>' : ''}</div>`;
+    return `<div class="${cls} ${getUserFrameClass(u)}">${u?.avatar ? `<img src="${esc(u.avatar)}" referrerpolicy="no-referrer">` : esc(nick.slice(0,2).toUpperCase())}${online ? '<span class="dot-on"></span>' : ''}</div>`;
   }
   const title = getChatDisplayTitle(cid, chat);
   return `<div class="${cls}">${chat?.type === 'channel' ? '📢' : esc(title.slice(0,2).toUpperCase())}</div>`;
@@ -724,7 +871,6 @@ function applyTheme(){
   const valid = t === 'default' || !!profile?.inventory?.[t];
   document.body.className = valid && t !== 'default' ? `theme-${t}` : '';
 }
-
 async function equipCosmetic(slot, itemId){
   if(!uid || !profile) return;
   profile.equipped = { ...(profile.equipped || {}), [slot]: itemId };
@@ -733,129 +879,64 @@ async function equipCosmetic(slot, itemId){
   toast('Внешний вид обновлён');
   render();
 }
-
 function renderCosmeticSwitchers(){
-  const inv = profile?.inventory || {};
-  const eq = profile?.equipped || {};
-  const curTheme = eq.theme || 'default';
-  const curFrame = eq.frame || 'none';
-  const curBadge = eq.badge || 'none';
-
+  const inv = profile?.inventory || {}, eq = profile?.equipped || {};
+  const curTheme = eq.theme || 'default', curFrame = eq.frame || 'none', curBadge = eq.badge || 'none';
   const ownedThemes = [COSMETIC_DEFAULTS.theme, ...SHOP_ITEMS.filter(i => i.slot === 'theme' && inv[i.id])];
   const ownedFrames = [COSMETIC_DEFAULTS.frame, ...SHOP_ITEMS.filter(i => i.slot === 'frame' && inv[i.id])];
   const ownedBadges = [COSMETIC_DEFAULTS.badge, ...SHOP_ITEMS.filter(i => i.slot === 'badge' && inv[i.id])];
-
   return `
     <div class="card">
       <div style="font-weight:700;margin-bottom:6px">Оформление (переключение купленного)</div>
       <div class="sub-head" style="margin-top:4px">Тема</div>
-      <div class="row wrap" style="gap:6px">
-        ${ownedThemes.map(t => `<button class="chip-btn ${curTheme===t.id?'active':''}" data-equip-slot="theme" data-equip-id="${t.id}">${curTheme===t.id?'✓ ':''}${esc(t.name.replace(/^Тема\s*/,''))}</button>`).join('')}
-      </div>
+      <div class="row wrap" style="gap:6px">${ownedThemes.map(t => `<button class="chip-btn ${curTheme===t.id?'active':''}" data-equip-slot="theme" data-equip-id="${t.id}">${curTheme===t.id?'✓ ':''}${esc(t.name.replace(/^Тема\s*/,''))}</button>`).join('')}</div>
       <div class="sub-head">Рамка аватара</div>
-      <div class="row wrap" style="gap:6px">
-        ${ownedFrames.map(f => `<button class="chip-btn ${curFrame===f.id?'active':''}" data-equip-slot="frame" data-equip-id="${f.id}">${curFrame===f.id?'✓ ':''}${esc(f.name.replace(/^Рамка\s*/,''))}</button>`).join('')}
-      </div>
+      <div class="row wrap" style="gap:6px">${ownedFrames.map(f => `<button class="chip-btn ${curFrame===f.id?'active':''}" data-equip-slot="frame" data-equip-id="${f.id}">${curFrame===f.id?'✓ ':''}${esc(f.name.replace(/^Рамка\s*/,''))}</button>`).join('')}</div>
       <div class="sub-head">Значок возле ника</div>
-      <div class="row wrap" style="gap:6px">
-        ${ownedBadges.map(b => `<button class="chip-btn ${curBadge===b.id?'active':''}" data-equip-slot="badge" data-equip-id="${b.id}">${curBadge===b.id?'✓ ':''}${esc(b.name.replace(/^Значок\s*/,''))}</button>`).join('')}
-      </div>
+      <div class="row wrap" style="gap:6px">${ownedBadges.map(b => `<button class="chip-btn ${curBadge===b.id?'active':''}" data-equip-slot="badge" data-equip-id="${b.id}">${curBadge===b.id?'✓ ':''}${esc(b.name.replace(/^Значок\s*/,''))}</button>`).join('')}</div>
     </div>`;
 }
-
 function bindCosmeticButtons(container){
-  container.querySelectorAll('[data-equip-slot]').forEach(b => {
-    b.onclick = () => equipCosmetic(b.getAttribute('data-equip-slot'), b.getAttribute('data-equip-id'));
-  });
+  container.querySelectorAll('[data-equip-slot]').forEach(b => b.onclick = () => equipCosmetic(b.getAttribute('data-equip-slot'), b.getAttribute('data-equip-id')));
 }
 
 /* ============ ЗАГРУЗКА ФАЙЛОВ ============ */
 function fileToDataUrl(file){
-  return new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res(r.result);
-    r.onerror = rej;
-    r.readAsDataURL(file);
-  });
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
 }
 function compressImage(file, maxW = 900, quality = 0.78){
   return new Promise(res => {
-    if(file.type === 'image/gif' || file.type === 'image/webp'){
-      fileToDataUrl(file).then(res).catch(() => res(null));
-      return;
-    }
-    const img = new Image();
-    const url = URL.createObjectURL(file);
+    if(file.type === 'image/gif' || file.type === 'image/webp'){ fileToDataUrl(file).then(res).catch(() => res(null)); return; }
+    const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
-      const k = Math.min(1, maxW / img.width);
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * k);
-      c.height = Math.round(img.height * k);
+      const k = Math.min(1, maxW / img.width), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      res(c.toDataURL('image/jpeg', quality));
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', quality));
     };
     img.onerror = () => { URL.revokeObjectURL(url); res(null); };
     img.src = url;
   });
 }
-
 async function uploadImage(file, maxFallbackBytes = LIMITS.maxFallbackImgBytes){
   const tries = [
-    async () => {
-      const fd = new FormData();
-      fd.append('image', file);
-      const r = await fetch(`${IMGBB_URL}?key=${IMGBB_KEY}`, { method:'POST', body: fd });
-      const j = await r.json();
-      return j?.data?.url || null;
-    },
-    async () => {
-      const dataUrl = await compressImage(file, 1024, 0.82);
-      if(!dataUrl) return null;
-      const fd = new FormData();
-      fd.append('image', dataUrl.split(',')[1]);
-      const r = await fetch(`${IMGBB_URL}?key=${IMGBB_KEY}`, { method:'POST', body: fd });
-      const j = await r.json();
-      return j?.data?.url || null;
-    },
-    async () => {
-      const dataUrl = await compressImage(file, 800, 0.72);
-      if(!dataUrl) return null;
-      const fd = new FormData();
-      fd.append('key', IMGBB_KEY);
-      fd.append('image', dataUrl.split(',')[1]);
-      const r = await fetch(IMGBB_URL, { method:'POST', body: fd });
-      const j = await r.json();
-      return j?.data?.url || null;
-    }
+    async () => { const fd = new FormData(); fd.append('image', file); const r = await fetch(`${IMGBB_URL}?key=${IMGBB_KEY}`, { method:'POST', body: fd }); return (await r.json())?.data?.url || null; },
+    async () => { const d = await compressImage(file, 1024, 0.82); if(!d) return null; const fd = new FormData(); fd.append('image', d.split(',')[1]); const r = await fetch(`${IMGBB_URL}?key=${IMGBB_KEY}`, { method:'POST', body: fd }); return (await r.json())?.data?.url || null; },
+    async () => { const d = await compressImage(file, 800, 0.72); if(!d) return null; const fd = new FormData(); fd.append('key', IMGBB_KEY); fd.append('image', d.split(',')[1]); const r = await fetch(IMGBB_URL, { method:'POST', body: fd }); return (await r.json())?.data?.url || null; }
   ];
-  for(const fn of tries){
-    try{ const u = await fn(); if(u) return u; }catch{}
-  }
+  for(const fn of tries){ try{ const u = await fn(); if(u) return u; }catch{} }
   const fb = await compressImage(file, 640, 0.65);
   if(fb && fb.length <= maxFallbackBytes) return fb;
   throw new Error('Не удалось загрузить изображение (превышен лимит)');
 }
-
 async function uploadMediaFile(file){
-  if(file.type.startsWith('image/')){
-    const url = await uploadImage(file, LIMITS.maxFallbackMediaBytes);
-    return { url, mime: file.type || 'image/jpeg', name: file.name.slice(0,80) };
-  }
+  if(file.type.startsWith('image/')) return { url: await uploadImage(file, LIMITS.maxFallbackMediaBytes), mime: file.type || 'image/jpeg', name: file.name.slice(0,80) };
   try{
-    const fd = new FormData();
-    fd.append('reqtype', 'fileupload');
-    fd.append('fileToUpload', file);
+    const fd = new FormData(); fd.append('reqtype', 'fileupload'); fd.append('fileToUpload', file);
     const r = await fetch(CATBOX_URL, { method:'POST', body: fd });
-    if(r.ok){
-      const txt = (await r.text()).trim();
-      if(txt.startsWith('https://')) return { url: txt, mime: file.type || 'application/octet-stream', name: file.name.slice(0,80) };
-    }
+    if(r.ok){ const txt = (await r.text()).trim(); if(txt.startsWith('https://')) return { url: txt, mime: file.type || 'application/octet-stream', name: file.name.slice(0,80) }; }
   }catch{}
-  if(file.size <= LIMITS.maxFallbackMediaBytes){
-    const url = await fileToDataUrl(file);
-    return { url, mime: file.type || 'application/octet-stream', name: file.name.slice(0,80) };
-  }
+  if(file.size <= LIMITS.maxFallbackMediaBytes) return { url: await fileToDataUrl(file), mime: file.type || 'application/octet-stream', name: file.name.slice(0,80) };
   throw new Error('Файл больше 750 КБ и внешний хостинг недоступен');
 }
 
@@ -863,76 +944,57 @@ async function uploadMediaFile(file){
 async function enforceMessageLimit(cid){
   if(!cid) return;
   try{
-    const now = Date.now();
-    const snap = await get(query(ref(db, `messages/${cid}`), orderByChild('ts'), limitToFirst(60)));
+    const now = Date.now(), snap = await get(query(ref(db, `messages/${cid}`), orderByChild('ts'), limitToFirst(60)));
     if(!snap.exists()) return;
-    const all = [];
-    snap.forEach(ch => all.push({ key: ch.key, val: ch.val() }));
-    const countSnap = await get(query(ref(db, `messages/${cid}`), orderByChild('ts'), limitToLast(LIMITS.messagesPerChat + 1)));
-    const excess = countSnap.size > LIMITS.messagesPerChat;
-    const patch = {};
-    const owner = chatsMap[cid]?.owner;
-    all.forEach((item, idx) => {
-      const ts = item.val?.ts || 0;
-      const isOld = ts > 0 && ts < now - LIMITS.msgMaxAgeMs;
-      const canTrim = item.val?.uid === uid || owner === uid;
-      if(isOld || (excess && canTrim && idx < 15)) patch[`messages/${cid}/${item.key}`] = null;
+    const all = []; snap.forEach(ch => all.push({ key: ch.key, val: ch.val() }));
+    const excess = (await get(query(ref(db, `messages/${cid}`), orderByChild('ts'), limitToLast(LIMITS.messagesPerChat + 1)))).size > LIMITS.messagesPerChat;
+    const patch = {}, owner = chatsMap[cid]?.owner;
+    all.forEach((it, idx) => {
+      const ts = it.val?.ts || 0;
+      if((ts > 0 && ts < now - LIMITS.msgMaxAgeMs) || (excess && (it.val?.uid === uid || owner === uid) && idx < 15)) patch[`messages/${cid}/${it.key}`] = null;
     });
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
 async function cleanupAllStaleTyping(){
   try{
-    const snap = await get(ref(db, 'typing'));
-    if(!snap.exists()) return;
+    const snap = await get(ref(db, 'typing')); if(!snap.exists()) return;
     const now = Date.now(), patch = {};
-    snap.forEach(chatSnap => {
-      chatSnap.forEach(userSnap => {
-        if((userSnap.val()?.ts || 0) < now - LIMITS.typingStaleMs) patch[`typing/${chatSnap.key}/${userSnap.key}`] = null;
-      });
-    });
+    snap.forEach(cs => cs.forEach(us => { if((us.val()?.ts||0) < now - LIMITS.typingStaleMs) patch[`typing/${cs.key}/${us.key}`] = null; }));
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
 async function enforceActivityLimit(){
   try{
-    const now = Date.now(), patch = {};
-    const snap = await get(query(ref(db, 'activity'), orderByChild('ts'), limitToFirst(40)));
+    const now = Date.now(), patch = {}, snap = await get(query(ref(db, 'activity'), orderByChild('ts'), limitToFirst(40)));
     if(!snap.exists()) return;
-    const items = [];
-    snap.forEach(ch => items.push({ key: ch.key, ts: ch.val()?.ts || 0 }));
-    items.forEach((it, idx) => {
-      if(it.ts < now - LIMITS.activityMaxAgeMs || (items.length > LIMITS.activityLog && idx < items.length - LIMITS.activityLog)){
-        patch[`activity/${it.key}`] = null;
-      }
-    });
+    const items = []; snap.forEach(ch => items.push({ key: ch.key, ts: ch.val()?.ts || 0 }));
+    items.forEach((it, idx) => { if(it.ts < now - LIMITS.activityMaxAgeMs || (items.length > LIMITS.activityLog && idx < items.length - LIMITS.activityLog)) patch[`activity/${it.key}`] = null; });
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
 async function cleanupStaleGeoAndPresence(){
   try{
     const now = Date.now(), patch = {};
-    const [locSnap, presSnap] = await Promise.all([get(ref(db, 'locations')), get(ref(db, 'presence'))]);
-    if(locSnap.exists()) locSnap.forEach(ch => { if((ch.val()?.ts || 0) < now - LIMITS.locStaleMs) patch[`locations/${ch.key}`] = null; });
-    if(presSnap.exists()) presSnap.forEach(ch => { const v = ch.val()||{}; if(v.online===false && (v.ts||0) < now - LIMITS.presenceStaleMs) patch[`presence/${ch.key}`] = null; });
+    const [ls, ps] = await Promise.all([get(ref(db, 'locations')), get(ref(db, 'presence'))]);
+    if(ls.exists()) ls.forEach(ch => { if((ch.val()?.ts||0) < now - LIMITS.locStaleMs) patch[`locations/${ch.key}`] = null; });
+    if(ps.exists()) ps.forEach(ch => { const v = ch.val()||{}; if(v.online===false && (v.ts||0) < now - LIMITS.presenceStaleMs) patch[`presence/${ch.key}`] = null; });
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
 async function cleanupOrphans(){
-  const known = Object.keys(usersMap);
-  if(!known.length) return;
+  const known = Object.keys(usersMap); if(!known.length) return;
   const setU = new Set(known), now = Date.now(), patch = {};
   try{
-    const [locSnap, presSnap] = await Promise.all([get(ref(db, 'locations')), get(ref(db, 'presence'))]);
-    if(locSnap.exists()) locSnap.forEach(ch => { if(!setU.has(ch.key) && (ch.val()?.ts||0) < now - LIMITS.locStaleMs) patch[`locations/${ch.key}`] = null; });
-    if(presSnap.exists()) presSnap.forEach(ch => { const v = ch.val()||{}; if(!setU.has(ch.key) && v.online===false && (v.ts||0) < now - LIMITS.presenceStaleMs) patch[`presence/${ch.key}`] = null; });
+    const [ls, ps] = await Promise.all([get(ref(db, 'locations')), get(ref(db, 'presence'))]);
+    if(ls.exists()) ls.forEach(ch => { if(!setU.has(ch.key) && (ch.val()?.ts||0) < now - LIMITS.locStaleMs) patch[`locations/${ch.key}`] = null; });
+    if(ps.exists()) ps.forEach(ch => { const v = ch.val()||{}; if(!setU.has(ch.key) && v.online===false && (v.ts||0) < now - LIMITS.presenceStaleMs) patch[`presence/${ch.key}`] = null; });
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
 async function cleanupOldDailyTasks(){
   try{
-    const cutoff = Date.now() - LIMITS.dailyTasksKeepDays * 86400000;
-    const snap = await get(ref(db, 'dailyTasks'));
+    const cutoff = Date.now() - LIMITS.dailyTasksKeepDays * 86400000, snap = await get(ref(db, 'dailyTasks'));
     if(!snap.exists()) return;
     const patch = {};
     snap.forEach(ch => { const ts = ch.val()?.ts || 0; if(ts > 0 && ts < cutoff) patch[`dailyTasks/${ch.key}`] = null; });
@@ -944,15 +1006,12 @@ async function enforceStickerLimit(pid){
   try{
     const snap = await get(ref(db, `stickerpacks/${pid}/stickers`));
     if(!snap.exists() || snap.size <= LIMITS.stickersPerPack) return;
-    const list = [];
-    snap.forEach(ch => list.push({ key: ch.key, val: ch.val() }));
+    const list = []; snap.forEach(ch => list.push({ key: ch.key, val: ch.val() }));
     list.sort((a,b) => (a.val?.ts||0) - (b.val?.ts||0));
     const patch = {};
     for(let i = 0; i < list.length - LIMITS.stickersPerPack; i++){
       const it = list[i];
-      if(it.val?.byUid === uid || packsMap[pid]?.owner === uid || (it.val?.ts||0) < Date.now() - LIMITS.msgMaxAgeMs){
-        patch[`stickerpacks/${pid}/stickers/${it.key}`] = null;
-      }
+      if(it.val?.byUid === uid || packsMap[pid]?.owner === uid || (it.val?.ts||0) < Date.now() - LIMITS.msgMaxAgeMs) patch[`stickerpacks/${pid}/stickers/${it.key}`] = null;
     }
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
@@ -972,15 +1031,10 @@ function startCleanupTimer(){
 
 /* ============ ЕЖЕДНЕВНЫЕ ЗАДАНИЯ (GEMINI AI) ============ */
 async function loadOrGenerateDailyTasks(){
-  const day = todayKey();
-  const tRef = ref(db, `dailyTasks/${day}`);
-  const snap = await get(tRef);
+  const day = todayKey(), tRef = ref(db, `dailyTasks/${day}`), snap = await get(tRef);
   if(snap.exists() && Array.isArray(snap.val()?.tasks)){
-    todayTasks = snap.val().tasks;
-    todayTasksAi = !!snap.val().ai;
-    updateBadges();
-    if(currentTab === 'tasks') render();
-    return;
+    todayTasks = snap.val().tasks; todayTasksAi = !!snap.val().ai;
+    updateBadges(); if(currentTab === 'tasks') render(); return;
   }
   let generated = DEFAULT_TASKS, isAi = false;
   try{
@@ -989,8 +1043,7 @@ async function loadOrGenerateDailyTasks(){
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ contents:[{ parts:[{ text: prompt }] }], generationConfig:{ temperature: 0.7 } })
     });
-    const j = await r.json();
-    const raw = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const raw = (await r.json())?.candidates?.[0]?.content?.parts?.[0]?.text || '';
     const m = raw.match(/\[[\s\S]*\]/);
     if(m){
       const arr = JSON.parse(m[0]);
@@ -1009,11 +1062,9 @@ async function loadOrGenerateDailyTasks(){
     }
   }catch{}
   await runTransaction(tRef, cur => cur ? cur : { ai: isAi, ts: Date.now(), tasks: generated });
-  const finalSnap = await get(tRef);
-  todayTasks = finalSnap.val()?.tasks || DEFAULT_TASKS;
-  todayTasksAi = !!finalSnap.val()?.ai;
-  updateBadges();
-  if(currentTab === 'tasks') render();
+  const fs = await get(tRef);
+  todayTasks = fs.val()?.tasks || DEFAULT_TASKS; todayTasksAi = !!fs.val()?.ai;
+  updateBadges(); if(currentTab === 'tasks') render();
 }
 
 function logActivity(text){ push(ref(db, 'activity'), { text: String(text).slice(0,120), ts: Date.now(), uid }).catch(()=>{}); }
@@ -1030,14 +1081,10 @@ function bumpDaily(key, inc = 1){
 /* ============ СТАРТОВЫЕ ЧАТЫ ИЗ КОРОБКИ ============ */
 async function ensureStarterChats(){
   try{
-    const snap = await get(ref(db, 'chats'));
-    const existing = snap.val() || {};
-    const patch = {};
-    const now = Date.now();
+    const existing = (await get(ref(db, 'chats'))).val() || {};
+    const patch = {}, now = Date.now();
     for(const c of STARTER_CHATS){
-      if(!existing[c.id]){
-        patch[c.id] = { type: c.type, title: c.title, desc: c.desc, owner: uid, ts: now };
-      }
+      if(!existing[c.id]) patch[c.id] = { type: c.type, title: c.title, desc: c.desc, owner: uid, ts: now };
     }
     if(Object.keys(patch).length) await update(ref(db, 'chats'), patch);
   }catch{}
@@ -1077,9 +1124,8 @@ $('authSubmit').onclick = async () => {
   if(pass.length < 6){ $('authErr').textContent = 'Пароль минимум 6 символов'; return; }
   $('authSubmit').disabled = true;
   try{
-    if(authMode === 'login'){
-      await signInWithEmailAndPassword(auth, nickToEmail(nick), pass);
-    }else{
+    if(authMode === 'login') await signInWithEmailAndPassword(auth, nickToEmail(nick), pass);
+    else{
       const cred = await createUserWithEmailAndPassword(auth, nickToEmail(nick), pass);
       await cred.user.getIdToken(true);
       await set(ref(db, `users/${cred.user.uid}`), {
@@ -1103,18 +1149,14 @@ onAuthStateChanged(auth, async user => {
   if(!user){
     uid = null; profile = null; activeCid = null;
     document.body.className = '';
-    $('authScreen').classList.remove('hidden');
-    $('app').classList.add('hidden');
-    return;
+    $('authScreen').classList.remove('hidden'); $('app').classList.add('hidden'); return;
   }
   uid = user.uid;
-  $('authScreen').classList.add('hidden');
-  $('app').classList.remove('hidden');
-
+  $('authScreen').classList.add('hidden'); $('app').classList.remove('hidden');
   await user.getIdToken(true);
+
   const uRef = ref(db, `users/${uid}`);
-  const uSnap = await get(uRef);
-  if(!uSnap.exists()){
+  if(!(await get(uRef)).exists()){
     await set(uRef, {
       nick: ($('authNick').value.trim() || 'Товарищ').slice(0,24),
       role:'Гражданин', xp:0, rub:150, onr:10, city:'', bio:'',
@@ -1127,16 +1169,11 @@ onAuthStateChanged(auth, async user => {
   const pRef = ref(db, `presence/${uid}`);
   set(pRef, { online:true, ts: Date.now() }).catch(()=>{});
   onDisconnect(pRef).set({ online:false, ts: Date.now() }).catch(()=>{});
-
   await ensureStarterChats();
 
   addSub(onValue(uRef, s => {
     if(!s.exists()) return;
-    profile = s.val();
-    ensureDailyFresh();
-    applyTheme();
-    updateHud();
-    updateBadges();
+    profile = s.val(); ensureDailyFresh(); applyTheme(); updateHud(); updateBadges();
     if(currentTab !== 'chats' || !activeCid) render();
   }));
   addSub(onValue(ref(db, 'users'), s => {
@@ -1160,8 +1197,7 @@ onAuthStateChanged(auth, async user => {
         }
       }
     }
-    chatmetaLoaded = true;
-    updateBadges();
+    chatmetaLoaded = true; updateBadges();
     if(currentTab === 'chats' && !activeCid) render();
   }));
   addSub(onValue(ref(db, 'stickerpacks'), s => { packsMap = s.val() || {}; if(currentTab === 'stickers') render(); }));
@@ -1169,8 +1205,7 @@ onAuthStateChanged(auth, async user => {
   loadOrGenerateDailyTasks();
   detectLocation();
   startCleanupTimer();
-  renderNav();
-  render();
+  renderNav(); render();
 });
 
 function updateHud(){
@@ -1179,7 +1214,7 @@ function updateHud(){
   $('hudOnr').textContent = `${profile.onr || 0} ◉`;
 }
 
-/* ============ БЕЙДЖИ (ОБА ФИКСА ФАНТОМНОЙ «1») ============ */
+/* ============ БЕЙДЖИ ============ */
 function countUnreadChats(){
   if(!chatmetaLoaded || !uid) return 0;
   const lr = getLastReadMap();
@@ -1201,28 +1236,20 @@ function countClaimableTasks(){
 function updateBadges(){
   const chatsB = countUnreadChats(), tasksB = countClaimableTasks();
   document.querySelectorAll('[data-badge]').forEach(el => {
-    const k = el.getAttribute('data-badge');
-    const v = k === 'chats' ? chatsB : k === 'tasks' ? tasksB : 0;
+    const v = el.getAttribute('data-badge') === 'chats' ? chatsB : el.getAttribute('data-badge') === 'tasks' ? tasksB : 0;
     el.textContent = v > 9 ? '9+' : String(v);
     el.classList.toggle('hidden', v <= 0);
   });
 }
 
 function renderNav(){
-  const html = TABS.map(t => `
-    <button class="nav-item ${currentTab===t.id?'active':''}" data-tab="${t.id}">
-      <span>${t.icon} ${t.label}</span>
-      ${(t.id==='chats'||t.id==='tasks') ? `<span class="badge hidden" data-badge="${t.id}">0</span>` : ''}
-    </button>
-  `).join('');
-  $('sideNav').innerHTML = html;
-  $('bottomNav').innerHTML = html;
+  const html = TABS.map(t => `<button class="nav-item ${currentTab===t.id?'active':''}" data-tab="${t.id}"><span>${t.icon} ${t.label}</span>${(t.id==='chats'||t.id==='tasks')?`<span class="badge hidden" data-badge="${t.id}">0</span>`:''}</button>`).join('');
+  $('sideNav').innerHTML = html; $('bottomNav').innerHTML = html;
   document.querySelectorAll('[data-tab]').forEach(b => {
     b.onclick = () => {
       const next = b.getAttribute('data-tab');
       if(next === 'chats' && currentTab === 'chats' && activeCid) closeChat();
-      currentTab = next;
-      renderNav(); render();
+      currentTab = next; renderNav(); render();
     };
   });
   updateBadges();
@@ -1230,8 +1257,7 @@ function renderNav(){
 
 /* ============ РЕНДЕР ============ */
 function render(){
-  const c = $('content');
-  if(!profile) return;
+  const c = $('content'); if(!profile) return;
   c.classList.toggle('chat-mode', currentTab === 'chats' && !!activeCid);
   if(currentTab === 'chats') activeCid ? renderChatView(c) : renderChatsList(c);
   else if(currentTab === 'people') renderPeople(c);
@@ -1243,58 +1269,60 @@ function render(){
 }
 
 function renderChatsList(c){
-  // Объединяем chats и chatmeta, чтобы ни один публичный чат не потерялся
-  const merged = {};
-  for(const [cid, ch] of Object.entries(chatsMap)) merged[cid] = ch;
+  const merged = { ...chatsMap };
   for(const [cid, m] of Object.entries(chatmetaMap)){
-    if(!merged[cid]){
-      merged[cid] = { type: cid.startsWith('dm_') ? 'dm' : 'group', title: m?.name || 'Чат', ts: m?.last?.ts || 0 };
-    }
+    if(!merged[cid]) merged[cid] = { type: cid.startsWith('dm_') ? 'dm' : 'group', title: m?.name || 'Чат', ts: m?.last?.ts || 0 };
   }
   const list = Object.entries(merged)
     .filter(([cid, ch]) => ch.type !== 'dm' || ch.members?.[uid] || cid.includes(uid))
     .sort((a,b) => (chatmetaMap[b[0]]?.last?.ts || b[1].ts || 0) - (chatmetaMap[a[0]]?.last?.ts || a[1].ts || 0));
   const lr = getLastReadMap();
   const html = `
-    <div class="sec-title">
-      <span>Чаты и каналы (${list.length})</span>
-      <button class="btn sm" id="btnNewChat">+ Канал / группа</button>
-    </div>
+    <div class="sec-title"><span>Чаты и каналы (${list.length})</span><button class="btn sm" id="btnNewChat">+ Канал / группа</button></div>
     <input type="text" id="chatSearch" placeholder="Поиск по чатам и собеседникам…" style="margin-bottom:8px" />
     <div id="chatItems">
       ${list.map(([cid, ch]) => {
-        const meta = chatmetaMap[cid]?.last;
-        const unread = meta && meta.uid !== uid && meta.ts > (lr[cid] || 0);
+        const meta = chatmetaMap[cid]?.last, unread = meta && meta.uid !== uid && meta.ts > (lr[cid] || 0);
         const title = getChatDisplayTitle(cid, ch);
         const sub = meta ? `${resolveNick(meta.uid, meta.nick)}: ${meta.text || 'вложение'}` : (ch.desc || 'Сообщений пока нет');
-        return `
-          <div class="list-item" data-open-chat="${esc(cid)}" data-q="${esc(title.toLowerCase())}">
-            ${getChatAvatarHtml(cid, ch)}
-            <div class="list-body">
-              <div class="list-title">${esc(title)}</div>
-              <div class="list-sub">${esc(sub)}</div>
-            </div>
-            <div class="list-right">
-              <span>${fmtTime(meta?.ts || ch.ts)}</span>
-              ${unread ? '<span class="badge">1</span>' : ''}
-            </div>
-          </div>`;
+        return `<div class="list-item" data-open-chat="${esc(cid)}" data-q="${esc(title.toLowerCase())}">
+          ${getChatAvatarHtml(cid, ch)}
+          <div class="list-body"><div class="list-title">${esc(title)}</div><div class="list-sub">${esc(sub)}</div></div>
+          <div class="list-right"><span>${fmtTime(meta?.ts || ch.ts)}</span>${unread?'<span class="badge">1</span>':''}</div>
+        </div>`;
       }).join('') || '<div class="muted">Чатов пока нет.</div>'}
-    </div>
-  `;
+    </div>`;
   if(c._lastHtml === html) return;
-  c._lastHtml = html;
-  c.innerHTML = html;
+  c._lastHtml = html; c.innerHTML = html;
   $('chatSearch').oninput = e => {
     const q = e.target.value.trim().toLowerCase();
     c.querySelectorAll('[data-open-chat]').forEach(el => el.classList.toggle('hidden', !!q && !el.getAttribute('data-q').includes(q)));
   };
   $('btnNewChat').onclick = () => {
-    const title = prompt('Название нового канала или группы:');
-    if(!title || !title.trim()) return;
-    const isCh = confirm('ОК — канал, Отмена — группа');
-    const id = 'c_' + Date.now();
-    set(ref(db, `chats/${id}`), { type: isCh ? 'channel' : 'group', title: title.trim().slice(0,40), owner: uid, ts: Date.now() }).then(() => openChat(id));
+    openModal('Создать канал или группу', `
+      <label class="lbl">Название</label>
+      <input type="text" id="newChatName" maxlength="40" placeholder="Например, Штаб округа" />
+      <label class="lbl">Описание</label>
+      <input type="text" id="newChatDesc" maxlength="120" placeholder="Коротко о чате" />
+      <label class="lbl">Тип</label>
+      <select id="newChatType"><option value="group">Группа</option><option value="channel">Канал</option></select>
+      <div class="row" style="margin-top:12px;justify-content:flex-end">
+        <button class="btn sm" id="createChatBtn">Создать</button>
+      </div>
+    `, bg => {
+      bg.querySelector('#createChatBtn').onclick = async () => {
+        const title = bg.querySelector('#newChatName').value.trim();
+        if(title.length < 2){ toast('Название минимум 2 символа'); return; }
+        const id = 'c_' + Date.now();
+        await set(ref(db, `chats/${id}`), {
+          type: bg.querySelector('#newChatType').value,
+          title: title.slice(0,40),
+          desc: bg.querySelector('#newChatDesc').value.trim().slice(0,120),
+          owner: uid, ts: Date.now()
+        });
+        closeModal(); openChat(id);
+      };
+    });
   };
   c.querySelectorAll('[data-open-chat]').forEach(el => el.onclick = () => openChat(el.getAttribute('data-open-chat')));
 }
@@ -1303,9 +1331,8 @@ function openDm(otherUid){
   if(!otherUid || otherUid === uid) return;
   const cid = dmId(uid, otherUid);
   update(ref(db, `chats/${cid}`), {
-    type:'dm',
-    members: { [uid]: true, [otherUid]: true },
-    nicks: { [uid]: profile?.nick || 'Товарищ', [otherUid]: resolveNick(otherUid) },
+    type:'dm', members:{ [uid]: true, [otherUid]: true },
+    nicks:{ [uid]: profile?.nick || 'Товарищ', [otherUid]: resolveNick(otherUid) },
     ts: chatsMap[cid]?.ts || Date.now()
   }).then(() => openChat(cid));
 }
@@ -1315,20 +1342,13 @@ function openChat(cid){
   activeCid = cid; currentTab = 'chats';
   replyTarget = null; stickerDrawerOpen = false;
   messagesMap = {}; typingMap = {}; renderedMsgIds = new Set(); lastChatSig = '';
-  setLastRead(cid, Date.now());
-  renderNav();
-
+  setLastRead(cid, Date.now()); renderNav();
   msgSubs.push(onValue(query(ref(db, `messages/${cid}`), orderByChild('ts'), limitToLast(LIMITS.messagesPerChat)), s => {
     messagesMap = s.val() || {};
     if(activeCid === cid){ setLastRead(cid, Date.now()); updateMessagesDom(); updateBadges(); }
   }));
-  msgSubs.push(onValue(ref(db, `typing/${cid}`), s => {
-    typingMap = s.val() || {};
-    if(activeCid === cid) updateTypingBar();
-  }));
-  enforceMessageLimit(cid);
-  cleanupAllStaleTyping();
-  render();
+  msgSubs.push(onValue(ref(db, `typing/${cid}`), s => { typingMap = s.val() || {}; if(activeCid === cid) updateTypingBar(); }));
+  enforceMessageLimit(cid); cleanupAllStaleTyping(); render();
 }
 
 function closeChat(){
@@ -1345,6 +1365,7 @@ function updateChatHeaderOnly(){
 
 function renderChatView(c){
   const ch = chatsMap[activeCid] || { type:'channel', title: getChatDisplayTitle(activeCid) };
+  const isOwner = ch.type !== 'dm' && ch.owner === uid;
   c._lastHtml = '';
   c.innerHTML = `
     <div class="chat-head">
@@ -1352,8 +1373,9 @@ function renderChatView(c){
       ${getChatAvatarHtml(activeCid, ch, true)}
       <div style="flex:1;min-width:0">
         <div id="chatHeadTitle" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(getChatDisplayTitle(activeCid, ch))}</div>
-        <div class="muted" id="chatHeadSub">${ch.type === 'dm' ? (presenceMap[getPeerUid(activeCid, ch)]?.online ? 'в сети' : 'не в сети') : (ch.type === 'channel' ? 'Канал' : 'Группа')}</div>
+        <div class="muted" id="chatHeadSub">${ch.type === 'dm' ? (presenceMap[getPeerUid(activeCid, ch)]?.online ? 'в сети' : 'не в сети') : (ch.desc || (ch.type === 'channel' ? 'Канал' : 'Группа'))}</div>
       </div>
+      ${isOwner ? `<button class="btn sec sm" id="btnChatSettings" title="Настройки чата">⋮</button>` : ''}
     </div>
     <div class="chat-msgs" id="chatMsgs"><button class="scroll-down" id="scrollDownBtn">↓</button></div>
     <div class="typing-bar empty" id="typingBar">&nbsp;</div>
@@ -1368,6 +1390,7 @@ function renderChatView(c){
       <button class="btn sm" id="btnSendMsg">➤</button>
     </div>`;
   $('btnBackChat').onclick = closeChat;
+  if($('btnChatSettings')) $('btnChatSettings').onclick = () => openChatSettingsModal(activeCid);
   $('btnToggleStk').onclick = () => { stickerDrawerOpen = !stickerDrawerOpen; renderStickerDrawer(); };
   $('btnSendMsg').onclick = sendMessage;
   $('msgInput').onkeydown = e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendMessage(); } };
@@ -1401,15 +1424,8 @@ function renderStickerDrawer(){
   }
   w.innerHTML = `
     <div class="sticker-drawer">
-      <div class="row wrap" style="margin-bottom:6px;gap:4px">
-        ${packs.map(p => `<button class="btn sm ${activeStickerPack===p.id?'':'sec'}" data-spack="${esc(p.id)}">${esc(p.name)}</button>`).join('')}
-      </div>
-      <div class="sticker-grid">
-        ${items.map(s => {
-          const isVid = String(s.mime||'').startsWith('video/') || /\.webm(\?|$)/i.test(s.url);
-          return `<div class="stk-cell" data-send-stk="${esc(s.url)}" data-stk-mime="${esc(s.mime||'')}">${isVid?`<video src="${esc(s.url)}" autoplay loop muted playsinline></video>`:`<img src="${esc(s.url)}" alt="${esc(s.name||'')}" referrerpolicy="no-referrer">`}</div>`;
-        }).join('') || '<div class="muted">Пак пуст</div>'}
-      </div>
+      <div class="row wrap" style="margin-bottom:6px;gap:4px">${packs.map(p => `<button class="btn sm ${activeStickerPack===p.id?'':'sec'}" data-spack="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>
+      <div class="sticker-grid">${items.map(s => { const v = String(s.mime||'').startsWith('video/') || /\.webm(\?|$)/i.test(s.url); return `<div class="stk-cell" data-send-stk="${esc(s.url)}" data-stk-mime="${esc(s.mime||'')}">${v?`<video src="${esc(s.url)}" autoplay loop muted playsinline></video>`:`<img src="${esc(s.url)}" alt="${esc(s.name||'')}" referrerpolicy="no-referrer">`}</div>`; }).join('') || '<div class="muted">Пак пуст</div>'}</div>
     </div>`;
   w.querySelectorAll('[data-spack]').forEach(b => b.onclick = () => { activeStickerPack = b.getAttribute('data-spack'); renderStickerDrawer(); });
   w.querySelectorAll('[data-send-stk]').forEach(el => el.onclick = () => sendSticker(el.getAttribute('data-send-stk'), el.getAttribute('data-stk-mime')));
@@ -1419,7 +1435,7 @@ function chatSignature(list){
   return list.map(([id, m]) => {
     const r = m.reactions ? Object.entries(m.reactions).map(([e,u]) => e + ':' + Object.keys(u||{}).sort().join(',')).sort().join('|') : '';
     const qn = m.replyTo ? resolveNick(m.replyTo.uid, m.replyTo.nick) : '';
-    return `${id}:${m.ts||0}:${resolveNick(m.uid,m.nick)}:${qn}:${r}`;
+    return `${id}:${m.ts||0}:${m.editedAt||0}:${simpleHash(m.text||'')}:${resolveNick(m.uid,m.nick)}:${qn}:${r}`;
   }).join(';');
 }
 
@@ -1442,8 +1458,8 @@ function updateMessagesDom(forceScroll = false){
 
     let mediaHtml = '';
     if(m.sticker){
-      const isVid = String(m.stickerMime||'').startsWith('video/') || /\.webm(\?|$)/i.test(m.sticker);
-      mediaHtml = isVid ? `<video class="msg-sticker" src="${esc(m.sticker)}" autoplay loop muted playsinline></video>` : `<img class="msg-sticker" src="${esc(m.sticker)}" referrerpolicy="no-referrer">`;
+      const v = String(m.stickerMime||'').startsWith('video/') || /\.webm(\?|$)/i.test(m.sticker);
+      mediaHtml = v ? `<video class="msg-sticker" src="${esc(m.sticker)}" autoplay loop muted playsinline></video>` : `<img class="msg-sticker" src="${esc(m.sticker)}" referrerpolicy="no-referrer">`;
     }else if(m.image){
       mediaHtml = `<div class="msg-media"><img src="${esc(m.image)}" referrerpolicy="no-referrer"></div>`;
     }else if(m.media?.url){
@@ -1464,7 +1480,7 @@ function updateMessagesDom(forceScroll = false){
           ${mediaHtml}
           ${m.text ? `<div class="msg-text">${esc(m.text)}</div>` : ''}
           ${rHtml ? `<div class="reactions">${rHtml}</div>` : ''}
-          <div class="msg-meta">${fmtTime(m.ts)}</div>
+          <div class="msg-meta">${m.editedAt?'<span>изменено ·</span>':''}${fmtTime(m.ts)}</div>
         </div>
       </div>`;
     prevUid = m.uid;
@@ -1493,7 +1509,6 @@ function updateTypingBar(){
   if(!names.length){ bar.classList.add('empty'); bar.innerHTML = '&nbsp;'; }
   else { bar.classList.remove('empty'); bar.textContent = `${names.join(', ')} печатает…`; }
 }
-
 function onTypingInput(){
   if(!activeCid || !uid) return;
   const tRef = ref(db, `typing/${activeCid}/${uid}`);
@@ -1515,7 +1530,6 @@ async function sendMessage(){
   await set(ref(db, `chatmeta/${activeCid}/last`), { uid, nick: profile.nick, text: text.slice(0,120), ts: payload.ts });
   bumpDaily('msgs', 1); enforceMessageLimit(activeCid);
 }
-
 async function sendSticker(url, mime){
   if(!activeCid || !uid) return;
   const ts = Date.now();
@@ -1527,14 +1541,12 @@ async function sendSticker(url, mime){
   await set(ref(db, `chatmeta/${activeCid}/last`), { uid, nick: profile.nick, text: '🎭 Стикер', ts });
   bumpDaily('stickers', 1); enforceMessageLimit(activeCid);
 }
-
 async function handleChatFile(e){
   const file = e.target.files?.[0]; e.target.value = '';
   if(!file || !activeCid) return;
   toast('Загружаю файл…');
   try{
-    const media = await uploadMediaFile(file);
-    const ts = Date.now();
+    const media = await uploadMediaFile(file), ts = Date.now();
     const payload = { uid, nick: profile.nick, media, ts };
     if(replyTarget) payload.replyTo = replyTarget;
     replyTarget = null; renderReplyBar();
@@ -1543,7 +1555,6 @@ async function handleChatFile(e){
     bumpDaily('media', 1); enforceMessageLimit(activeCid);
   }catch(err){ toast(err.message || 'Ошибка загрузки'); }
 }
-
 async function toggleReaction(mid, emoji){
   if(!activeCid || !uid || !mid) return;
   const rRef = ref(db, `messages/${activeCid}/${mid}/reactions/${emoji}/${uid}`);
@@ -1554,24 +1565,29 @@ async function toggleReaction(mid, emoji){
 function openCtxMenu(mid, x, y){
   const m = messagesMap[mid]; if(!m) return;
   const menu = $('ctxMenu');
-  const canDel = m.uid === uid || chatsMap[activeCid]?.owner === uid;
+  const isMine = m.uid === uid;
+  const ch = chatsMap[activeCid];
+  const isChatOwner = ch?.type !== 'dm' && ch?.owner === uid;
+  const canDel = isMine || isChatOwner;
   menu.innerHTML = `
     <div class="ctx-reacts">${QUICK_REACTS.map(e => `<button data-qr="${e}">${e}</button>`).join('')}</div>
     <button class="ctx-item" id="ctxReply">↩ Ответить</button>
+    ${(isMine && m.text) ? `<button class="ctx-item" id="ctxEdit">✏️ Редактировать</button>` : ''}
     ${m.text ? `<button class="ctx-item" id="ctxCopy">📋 Копировать текст</button>` : ''}
     ${canDel ? `<button class="ctx-item danger" id="ctxDel">🗑 Удалить</button>` : ''}
   `;
   menu.classList.remove('hidden');
   menu.style.left = Math.min(window.innerWidth - 205, Math.max(8, x)) + 'px';
-  menu.style.top = Math.min(window.innerHeight - 190, Math.max(8, y)) + 'px';
+  menu.style.top = Math.min(window.innerHeight - 220, Math.max(8, y)) + 'px';
   const hide = () => menu.classList.add('hidden');
   menu.querySelectorAll('[data-qr]').forEach(b => b.onclick = () => { toggleReaction(mid, b.getAttribute('data-qr')); hide(); });
   $('ctxReply').onclick = () => {
     replyTarget = { mid, uid: m.uid, nick: resolveNick(m.uid, m.nick), text: (m.text || m.media?.name || 'Стикер').slice(0,120) };
     renderReplyBar(); hide(); $('msgInput')?.focus();
   };
+  if($('ctxEdit')) $('ctxEdit').onclick = () => { hide(); openEditMessageModal(mid); };
   if($('ctxCopy')) $('ctxCopy').onclick = () => { navigator.clipboard?.writeText(m.text); toast('Скопировано'); hide(); };
-  if($('ctxDel')) $('ctxDel').onclick = () => { remove(ref(db, `messages/${activeCid}/${mid}`)).catch(()=>{}); hide(); };
+  if($('ctxDel')) $('ctxDel').onclick = async () => { hide(); await remove(ref(db, `messages/${activeCid}/${mid}`)).catch(()=>{}); toast('Удалено'); };
   setTimeout(() => document.addEventListener('click', hide, { once: true }), 10);
 }
 
@@ -1583,20 +1599,14 @@ function renderPeople(c){
   c.innerHTML = `
     <div class="sec-title"><span>Товарищи (${list.length})</span></div>
     <input type="text" id="peopleSearch" placeholder="Поиск по нику или городу…" value="${esc(q)}" style="margin-bottom:8px" />
-    <div>
-      ${list.map(([k,u]) => {
-        const nick = resolveNick(k, u.nick), on = !!presenceMap[k]?.online;
-        return `
-          <div class="list-item" data-dm-uid="${esc(k)}" data-pq="${esc((nick+' '+(u.city||'')).toLowerCase())}">
-            <div class="ava ${getUserFrameClass(u)}">${u.avatar?`<img src="${esc(u.avatar)}" referrerpolicy="no-referrer">`:esc(nick.slice(0,2).toUpperCase())}${on?'<span class="dot-on"></span>':''}</div>
-            <div class="list-body">
-              <div class="list-title">${esc(nick)} ${getUserBadgeHtml(u)}</div>
-              <div class="list-sub">${esc(roleName(u.xp||0))}${u.city?' · '+esc(u.city):''}</div>
-            </div>
-            <button class="btn sec sm">Написать</button>
-          </div>`;
-      }).join('') || '<div class="muted">Пока никого кроме вас.</div>'}
-    </div>`;
+    <div>${list.map(([k,u]) => {
+      const nick = resolveNick(k, u.nick), on = !!presenceMap[k]?.online;
+      return `<div class="list-item" data-dm-uid="${esc(k)}" data-pq="${esc((nick+' '+(u.city||'')).toLowerCase())}">
+        <div class="ava ${getUserFrameClass(u)}">${u.avatar?`<img src="${esc(u.avatar)}" referrerpolicy="no-referrer">`:esc(nick.slice(0,2).toUpperCase())}${on?'<span class="dot-on"></span>':''}</div>
+        <div class="list-body"><div class="list-title">${esc(nick)} ${getUserBadgeHtml(u)}</div><div class="list-sub">${esc(roleName(u.xp||0))}${u.city?' · '+esc(u.city):''}</div></div>
+        <button class="btn sec sm">Написать</button>
+      </div>`;
+    }).join('') || '<div class="muted">Пока никого кроме вас.</div>'}</div>`;
   const inp = $('peopleSearch');
   const applyFilter = () => { const v = inp.value.trim().toLowerCase(); c.querySelectorAll('[data-dm-uid]').forEach(el => el.classList.toggle('hidden', !!v && !el.getAttribute('data-pq').includes(v))); };
   inp.oninput = applyFilter; applyFilter();
@@ -1606,10 +1616,7 @@ function renderPeople(c){
 /* ============ КАРТА ============ */
 function renderMap(c){
   c._lastHtml = '';
-  c.innerHTML = `
-    <div class="sec-title"><span>Карта товарищей</span><button class="btn sec sm" id="btnRefreshGeo">Обновить гео</button></div>
-    <div id="mapBox"></div>
-    <div class="muted">Кликни по маркеру, чтобы открыть личный чат.</div>`;
+  c.innerHTML = `<div class="sec-title"><span>Карта товарищей</span><button class="btn sec sm" id="btnRefreshGeo">Обновить гео</button></div><div id="mapBox"></div><div class="muted">Кликни по маркеру, чтобы открыть личный чат.</div>`;
   $('btnRefreshGeo').onclick = () => { detectLocation(); toast('Определяю координаты…'); };
   if(mapInstance){ mapInstance.remove(); mapInstance = null; mapMarkers = {}; }
   mapInstance = new maplibregl.Map({ container:'mapBox', style: OPENFREEMAP_STYLE, center:[29.629, 46.84], zoom:9 });
@@ -1629,7 +1636,7 @@ function updateMapMarkers(){
   }
 }
 
-/* ============ СТИКЕРЫ ============ */
+/* ============ СТИКЕРЫ (создание / настройка / удаление) ============ */
 function renderStickers(c){
   c._lastHtml = '';
   const packs = Object.entries(packsMap);
@@ -1638,13 +1645,43 @@ function renderStickers(c){
     <div class="card"><b>Стикеры Республики</b> <span class="tag">Встроенный</span><div class="sticker-grid" style="margin-top:8px">${BUILTIN_STICKERS.map(s => `<div class="stk-cell"><img src="${esc(s.url)}"></div>`).join('')}</div></div>
     ${profile?.inventory?.pack_gold ? `<div class="card"><b>Золотой резерв ОНР+ПМР</b> <span class="tag gold">Магазин</span><div class="sticker-grid" style="margin-top:8px">${GOLD_STICKERS.map(s => `<div class="stk-cell"><img src="${esc(s.url)}"></div>`).join('')}</div></div>` : ''}
     ${packs.map(([pid, p]) => {
-      const stk = Object.values(p.stickers || {});
-      return `<div class="card"><div class="row"><b>${esc(p.name||'Пак')}</b> <span class="muted">(${stk.length}/${LIMITS.stickersPerPack})</span><span class="spacer"></span><label class="btn sec sm" style="cursor:pointer;margin:0">+ Файлы<input type="file" multiple accept="image/*,video/webm" data-upload-pack="${esc(pid)}" class="hidden" /></label></div><div class="sticker-grid" style="margin-top:8px">${stk.map(s => { const v = String(s.mime||'').startsWith('video/') || /\.webm(\?|$)/i.test(s.url); return `<div class="stk-cell">${v?`<video src="${esc(s.url)}" autoplay loop muted playsinline></video>`:`<img src="${esc(s.url)}" referrerpolicy="no-referrer">`}</div>`; }).join('') || '<div class="muted">Добавьте png/jpg/gif/webp/webm</div>'}</div></div>`;
+      const stkEntries = Object.entries(p.stickers || {}), isOwner = p.owner === uid;
+      return `<div class="card">
+        <div class="row wrap">
+          <b>${esc(p.name||'Пак')}</b> <span class="muted">(${stkEntries.length}/${LIMITS.stickersPerPack})</span>
+          <span class="spacer"></span>
+          ${isOwner ? `<button class="btn sec sm" data-pack-settings="${esc(pid)}" title="Настройки пака">⋮</button>` : ''}
+          <label class="btn sec sm" style="cursor:pointer;margin:0">+ Файлы<input type="file" multiple accept="image/*,video/webm" data-upload-pack="${esc(pid)}" class="hidden" /></label>
+        </div>
+        ${p.desc ? `<div class="muted" style="margin-top:4px">${esc(p.desc)}</div>` : ''}
+        <div class="sticker-grid" style="margin-top:8px">
+          ${stkEntries.map(([sid, s]) => {
+            const v = String(s.mime||'').startsWith('video/') || /\.webm(\?|$)/i.test(s.url);
+            const canEdit = s.byUid === uid || isOwner;
+            return `<div class="stk-cell ${canEdit?'editable':''}" ${canEdit?`data-stk-edit="${esc(pid)}" data-sid="${esc(sid)}" title="Нажми, чтобы изменить или удалить"`:`title="${esc(s.name||'')}"`}>${v?`<video src="${esc(s.url)}" autoplay loop muted playsinline></video>`:`<img src="${esc(s.url)}" referrerpolicy="no-referrer">`}</div>`;
+          }).join('') || '<div class="muted">Добавьте png/jpg/gif/webp/webm</div>'}
+        </div>
+      </div>`;
     }).join('')}`;
+
   $('btnNewPack').onclick = () => {
-    const name = prompt('Название стикерпака:'); if(!name || !name.trim()) return;
-    set(ref(db, `stickerpacks/p_${Date.now()}`), { name: name.trim().slice(0,40), owner: uid, ts: Date.now() });
+    openModal('Новый стикерпак', `
+      <label class="lbl">Название</label>
+      <input type="text" id="newPackName" maxlength="40" placeholder="Например, Мемы Тирасполя" />
+      <label class="lbl">Описание</label>
+      <input type="text" id="newPackDesc" maxlength="100" placeholder="Необязательно" />
+      <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn sm" id="createPackBtn">Создать</button></div>
+    `, bg => {
+      bg.querySelector('#createPackBtn').onclick = async () => {
+        const name = bg.querySelector('#newPackName').value.trim();
+        if(name.length < 2){ toast('Название минимум 2 символа'); return; }
+        await set(ref(db, `stickerpacks/p_${Date.now()}`), { name: name.slice(0,40), desc: bg.querySelector('#newPackDesc').value.trim().slice(0,100), owner: uid, ts: Date.now() });
+        closeModal();
+      };
+    });
   };
+  c.querySelectorAll('[data-pack-settings]').forEach(b => b.onclick = () => openPackSettingsModal(b.getAttribute('data-pack-settings')));
+  c.querySelectorAll('[data-stk-edit]').forEach(el => el.onclick = () => openStickerSettingsModal(el.getAttribute('data-stk-edit'), el.getAttribute('data-sid')));
   c.querySelectorAll('[data-upload-pack]').forEach(inp => {
     inp.onchange = async e => {
       const pid = inp.getAttribute('data-upload-pack'), files = Array.from(e.target.files || []);
@@ -1683,7 +1720,7 @@ function renderTasks(c){
   });
 }
 
-/* ============ МАГАЗИН + ПЕРЕКЛЮЧАТЕЛЬ ============ */
+/* ============ МАГАЗИН ============ */
 function renderShop(c){
   c._lastHtml = '';
   const inv = profile.inventory || {}, eq = profile.equipped || {};
@@ -1692,23 +1729,13 @@ function renderShop(c){
     ${renderCosmeticSwitchers()}
     <div class="grid2">
       ${SHOP_ITEMS.map(it => {
-        const own = !!inv[it.id];
-        const isEquippable = it.slot === 'theme' || it.slot === 'frame' || it.slot === 'badge';
-        const active = isEquippable && eq[it.slot] === it.id;
-        return `
-        <div class="card">
+        const own = !!inv[it.id], isEq = it.slot === 'theme' || it.slot === 'frame' || it.slot === 'badge', active = isEq && eq[it.slot] === it.id;
+        return `<div class="card">
           <div style="font-weight:700">${esc(it.name)}</div>
           <div class="muted" style="margin:4px 0 8px">${esc(it.desc)}</div>
-          <div class="row">
-            <b>${it.rub} ₽${it.onr?` + ${it.onr} ◉`:''}</b>
-            <span class="spacer"></span>
-            ${!own
-              ? `<button class="btn sm" data-buy="${esc(it.id)}">Купить</button>`
-              : isEquippable
-                ? (active ? '<span class="tag green">Выбрано</span>' : `<button class="btn sec sm" data-equip-slot="${it.slot}" data-equip-id="${it.id}">Надеть</button>`)
-                : '<span class="tag green">Куплено</span>'}
-          </div>
-        </div>`;
+          <div class="row"><b>${it.rub} ₽${it.onr?` + ${it.onr} ◉`:''}</b><span class="spacer"></span>
+          ${!own ? `<button class="btn sm" data-buy="${esc(it.id)}">Купить</button>` : isEq ? (active ? '<span class="tag green">Выбрано</span>' : `<button class="btn sec sm" data-equip-slot="${it.slot}" data-equip-id="${it.id}">Надеть</button>`) : '<span class="tag green">Куплено</span>'}
+          </div></div>`;
       }).join('')}
     </div>`;
   bindCosmeticButtons(c);
@@ -1716,21 +1743,15 @@ function renderShop(c){
     b.onclick = async () => {
       const it = SHOP_ITEMS.find(x => x.id === b.getAttribute('data-buy')); if(!it) return;
       if((profile.rub||0) < it.rub || (profile.onr||0) < it.onr){ toast('Недостаточно средств'); return; }
-      const patch = {
-        rub: (profile.rub||0) - it.rub,
-        onr: (profile.onr||0) - it.onr,
-        [`inventory/${it.id}`]: true
-      };
-      if(it.slot === 'theme' || it.slot === 'frame' || it.slot === 'badge'){
-        patch[`equipped/${it.slot}`] = it.id;
-      }
+      const patch = { rub:(profile.rub||0)-it.rub, onr:(profile.onr||0)-it.onr, [`inventory/${it.id}`]: true };
+      if(it.slot === 'theme' || it.slot === 'frame' || it.slot === 'badge') patch[`equipped/${it.slot}`] = it.id;
       await update(ref(db, `users/${uid}`), patch);
       toast(`Куплено: ${it.name}`);
     };
   });
 }
 
-/* ============ ПРОФИЛЬ + ПЕРЕКЛЮЧАТЕЛЬ ============ */
+/* ============ ПРОФИЛЬ ============ */
 function renderProfile(c){
   c._lastHtml = '';
   c.innerHTML = `
@@ -1745,21 +1766,15 @@ function renderProfile(c){
     </div>
     ${renderCosmeticSwitchers()}
     <div class="card">
-      <label class="lbl">Никнейм</label>
-      <input type="text" id="profNick" maxlength="24" value="${esc(profile.nick)}" />
-      <label class="lbl">Город</label>
-      <input type="text" id="profCity" list="citiesList" maxlength="60" value="${esc(profile.city||'')}" />
-      <label class="lbl">О себе</label>
-      <textarea id="profBio" rows="2" maxlength="140">${esc(profile.bio||'')}</textarea>
-      <div class="row" style="margin-top:10px">
-        <button class="btn" id="btnSaveProf">Сохранить</button>
-        <button class="btn sec" id="btnRunClean">Очистить старые данные</button>
-      </div>
+      <label class="lbl">Никнейм</label><input type="text" id="profNick" maxlength="24" value="${esc(profile.nick)}" />
+      <label class="lbl">Город</label><input type="text" id="profCity" list="citiesList" maxlength="60" value="${esc(profile.city||'')}" />
+      <label class="lbl">О себе</label><textarea id="profBio" rows="2" maxlength="140">${esc(profile.bio||'')}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="btnSaveProf">Сохранить</button><button class="btn sec" id="btnRunClean">Очистить старые данные</button></div>
     </div>`;
   bindCosmeticButtons(c);
   $('avaInput').onchange = async e => {
     const f = e.target.files?.[0]; e.target.value = ''; if(!f) return;
-    try{ const url = await uploadImage(f, LIMITS.maxFallbackAvatarBytes); await update(ref(db, `users/${uid}`), { avatar: url }); toast('Аватар обновлён'); }catch(err){ toast(err.message); }
+    try{ await update(ref(db, `users/${uid}`), { avatar: await uploadImage(f, LIMITS.maxFallbackAvatarBytes) }); toast('Аватар обновлён'); }catch(err){ toast(err.message); }
   };
   $('btnSaveProf').onclick = async () => {
     const nick = $('profNick').value.trim(); if(nick.length < 2){ toast('Ник минимум 2 символа'); return; }
