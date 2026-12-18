@@ -27,102 +27,43 @@
   --r:4px;
 }
 body.theme-theme_kremlin{
-  --vk:#8b1a1a;
-  --vk-dark:#681111;
-  --bg:#f2ece0;
-  --card:#fffdf7;
-  --line:#dfd2b4;
-  --line2:#ede3cc;
-  --bubble-in:#f4eee0;
-  --bubble-out:#f5e1df;
-  --surface:#fbf6e9;
-  --hover:#f5eedc;
+  --vk:#8b1a1a;--vk-dark:#681111;--bg:#f2ece0;--card:#fffdf7;
+  --line:#dfd2b4;--line2:#ede3cc;--bubble-in:#f4eee0;--bubble-out:#f5e1df;
+  --surface:#fbf6e9;--hover:#f5eedc;
 }
 body.theme-theme_ussr{
-  --vk:#b71c1c;
-  --vk-dark:#7f0000;
-  --bg:#e9e1cf;
-  --card:#fbf6ea;
-  --line:#d5c7a7;
-  --line2:#e5dac0;
-  --text:#2b2114;
-  --muted:#6e5e46;
-  --bubble-in:#f0e7d4;
-  --bubble-out:#f7deda;
-  --surface:#f5eee0;
-  --hover:#ede4cf;
+  --vk:#b71c1c;--vk-dark:#7f0000;--bg:#e9e1cf;--card:#fbf6ea;
+  --line:#d5c7a7;--line2:#e5dac0;--text:#2b2114;--muted:#6e5e46;
+  --bubble-in:#f0e7d4;--bubble-out:#f7deda;--surface:#f5eee0;--hover:#ede4cf;
 }
 body.theme-theme_night{
-  --vk:#2b5278;
-  --vk-dark:#17212b;
-  --bg:#0e1621;
-  --card:#17212b;
-  --line:#242f3d;
-  --line2:#1f2a36;
-  --text:#e4ecf2;
-  --muted:#7d8b99;
-  --bubble-in:#182533;
-  --bubble-out:#2b5278;
-  --surface:#141e27;
-  --hover:#1d2a38;
+  --vk:#2b5278;--vk-dark:#17212b;--bg:#0e1621;--card:#17212b;
+  --line:#242f3d;--line2:#1f2a36;--text:#e4ecf2;--muted:#7d8b99;
+  --bubble-in:#182533;--bubble-out:#2b5278;--surface:#141e27;--hover:#1d2a38;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  font-size:14px;color:var(--text);background:var(--bg);
-}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
 
-/* ===== Каркас в духе старого ВКонтакте (960px) ===== */
 #app{display:flex;flex-direction:column;height:100dvh;width:100%;overflow:hidden}
-.vk-head{
-  height:48px;flex-shrink:0;background:var(--vk);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  border-bottom:1px solid var(--vk-dark);z-index:20;
-}
-.vk-head-in{
-  width:100%;max-width:960px;padding:0 12px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
+.vk-head{height:48px;flex-shrink:0;background:var(--vk);color:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--vk-dark);z-index:20}
+.vk-head-in{width:100%;max-width:960px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:.2px;white-space:nowrap}
-.brand .star{
-  width:24px;height:24px;border-radius:4px;background:var(--red);color:#ffd54f;
-  display:grid;place-items:center;font-size:14px;border:1px solid rgba(255,255,255,.3);
-}
+.brand .star{width:24px;height:24px;border-radius:4px;background:var(--red);color:#ffd54f;display:grid;place-items:center;font-size:14px;border:1px solid rgba(255,255,255,.3)}
 .hud{display:flex;align-items:center;gap:8px;font-size:12px;white-space:nowrap}
-.hud-pill{
-  background:rgba(255,255,255,.16);padding:3px 8px;border-radius:3px;
-  display:inline-flex;align-items:center;gap:4px;font-weight:600;
-}
-.btn-icon{
-  background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);
-  border-radius:3px;padding:4px 8px;cursor:pointer;font-size:12px;
-}
+.hud-pill{background:rgba(255,255,255,.16);padding:3px 8px;border-radius:3px;display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.btn-icon{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:3px;padding:4px 8px;cursor:pointer;font-size:12px}
 .btn-icon:hover{background:rgba(255,255,255,.24)}
 
-.vk-wrap{
-  flex:1;min-height:0;width:100%;max-width:960px;margin:0 auto;
-  display:grid;grid-template-columns:175px 1fr;gap:12px;padding:12px;overflow:hidden;
-}
+.vk-wrap{flex:1;min-height:0;width:100%;max-width:960px;margin:0 auto;display:grid;grid-template-columns:175px 1fr;gap:12px;padding:12px;overflow:hidden}
 .vk-side{display:flex;flex-direction:column;gap:2px;overflow-y:auto;scrollbar-gutter:stable}
-.nav-item{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding:7px 10px;border-radius:3px;border:0;background:transparent;
-  color:var(--text);font-size:13px;cursor:pointer;text-align:left;width:100%;
-}
+.nav-item{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:3px;border:0;background:transparent;color:var(--text);font-size:13px;cursor:pointer;text-align:left;width:100%}
 .nav-item:hover{background:rgba(74,118,168,.12)}
 .nav-item.active{background:var(--card);border:1px solid var(--line);font-weight:600;color:var(--vk)}
-.badge{
-  min-width:18px;height:18px;padding:0 5px;border-radius:9px;
-  background:var(--red);color:#fff;font-size:11px;font-weight:700;
-  display:inline-flex;align-items:center;justify-content:center;
-}
+.badge{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .badge.hidden{display:none}
 
-.vk-main{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative;
-}
+.vk-main{background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}
 .content{flex:1;min-height:0;overflow-y:auto;padding:12px;scrollbar-gutter:stable}
 .content.chat-mode{display:flex;flex-direction:column;padding:0;overflow:hidden}
 
@@ -131,104 +72,58 @@ body{
   .vk-wrap{grid-template-columns:1fr;padding:0;gap:0}
   .vk-side{display:none}
   .vk-main{border-radius:0;border-left:0;border-right:0;border-top:0}
-  .vk-bottom{
-    display:flex;flex-shrink:0;background:var(--card);border-top:1px solid var(--line);
-    height:52px;z-index:20;
-  }
-  .vk-bottom .nav-item{
-    flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:10px;
-    padding:4px 2px;position:relative;border:0;border-radius:0;
-  }
+  .vk-bottom{display:flex;flex-shrink:0;background:var(--card);border-top:1px solid var(--line);height:52px;z-index:20}
+  .vk-bottom .nav-item{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:10px;padding:4px 2px;position:relative;border:0;border-radius:0}
   .vk-bottom .nav-item.active{background:var(--hover);border:0;border-top:2px solid var(--vk)}
   .vk-bottom .badge{position:absolute;top:4px;right:16%;min-width:15px;height:15px;font-size:10px;padding:0 3px}
 }
 
-.sec-title{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  font-size:15px;font-weight:700;padding-bottom:8px;margin-bottom:10px;
-  border-bottom:1px solid var(--line2);
-}
-.sub-head{
-  font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;
-  letter-spacing:.4px;margin:12px 0 6px;
-}
+.sec-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line2)}
+.sub-head{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:12px 0 6px}
 .row{display:flex;align-items:center;gap:8px}
 .row.wrap{flex-wrap:wrap}
 .spacer{flex:1}
 .muted{color:var(--muted);font-size:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-bottom:8px}
-.btn{
-  background:var(--vk);color:#fff;border:1px solid var(--vk-dark);
-  border-radius:3px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;
-}
+.btn{background:var(--vk);color:#fff;border:1px solid var(--vk-dark);border-radius:3px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.sec{background:var(--surface);color:var(--text);border-color:var(--line)}
 .btn.red{background:var(--red);border-color:var(--red2);color:#fff}
 .btn.green{background:var(--green);border-color:#1b5e20;color:#fff}
 .btn.sm{padding:4px 8px;font-size:12px}
-input[type="text"],input[type="password"],textarea,select{
-  width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:3px;
-  font:inherit;font-size:13px;background:var(--card);color:var(--text);outline:none;
-}
+input[type="text"],input[type="password"],textarea,select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:3px;font:inherit;font-size:13px;background:var(--card);color:var(--text);outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--vk)}
 label.lbl{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px;font-weight:600}
 
-.ava{
-  width:38px;height:38px;border-radius:4px;flex-shrink:0;
-  background:var(--surface);color:var(--vk);font-weight:700;font-size:14px;
-  display:grid;place-items:center;overflow:hidden;position:relative;border:2px solid var(--line);
-}
+.ava{width:38px;height:38px;border-radius:4px;flex-shrink:0;background:var(--surface);color:var(--vk);font-weight:700;font-size:14px;display:grid;place-items:center;overflow:hidden;position:relative;border:2px solid var(--line)}
 .ava img{width:100%;height:100%;object-fit:cover;display:block}
 .ava.sm{width:30px;height:30px;font-size:12px}
 .ava.lg{width:64px;height:64px;font-size:22px}
 .ava.frame-frame_gold{border:2px solid #d9a426;box-shadow:0 0 0 2px rgba(217,164,38,.35)}
 .ava.frame-frame_red{border:2px solid #c62828;box-shadow:0 0 0 2px rgba(198,40,40,.3)}
 .ava.frame-frame_neon{border:2px solid #00bcd4;box-shadow:0 0 8px rgba(0,188,212,.6)}
-.dot-on{
-  position:absolute;right:1px;bottom:1px;width:9px;height:9px;border-radius:50%;
-  background:#43a047;border:2px solid var(--card);
-}
-.list-item{
-  display:flex;align-items:center;gap:10px;padding:8px;border:1px solid transparent;
-  border-bottom-color:var(--line2);cursor:pointer;border-radius:3px;
-}
+.dot-on{position:absolute;right:1px;bottom:1px;width:9px;height:9px;border-radius:50%;background:#43a047;border:2px solid var(--card)}
+.list-item{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid transparent;border-bottom-color:var(--line2);cursor:pointer;border-radius:3px}
 .list-item:hover{background:var(--hover)}
 .list-body{flex:1;min-width:0}
 .list-title{font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .list-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .list-right{text-align:right;font-size:11px;color:var(--muted);flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 
-.chip-btn{
-  padding:5px 10px;border-radius:4px;border:1px solid var(--line);
-  background:var(--surface);color:var(--text);font-size:12px;font-weight:600;
-  cursor:pointer;display:inline-flex;align-items:center;gap:5px;
-}
+.chip-btn{padding:5px 10px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .chip-btn:hover{border-color:var(--vk)}
 .chip-btn.active{background:var(--vk);border-color:var(--vk-dark);color:#fff}
 
-.chat-head{
-  flex-shrink:0;padding:8px 12px;border-bottom:1px solid var(--line);
-  background:var(--surface);display:flex;align-items:center;gap:8px;
-}
-.chat-msgs{
-  flex:1;min-height:0;overflow-y:auto;padding:10px 12px;
-  display:flex;flex-direction:column;gap:4px;scrollbar-gutter:stable;
-  background:var(--card);position:relative;
-}
-.date-sep{
-  align-self:center;margin:8px 0;padding:2px 10px;border-radius:10px;
-  background:var(--line2);color:var(--muted);font-size:11px;font-weight:600;
-}
+.chat-head{flex-shrink:0;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:center;gap:8px}
+.chat-msgs{flex:1;min-height:0;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:4px;scrollbar-gutter:stable;background:var(--card);position:relative}
+.date-sep{align-self:center;margin:8px 0;padding:2px 10px;border-radius:10px;background:var(--line2);color:var(--muted);font-size:11px;font-weight:600}
 .msg{max-width:78%;align-self:flex-start;display:flex;gap:6px;align-items:flex-end;position:relative;margin-top:6px}
 .msg.grouped{margin-top:1px}
 .msg.mine{align-self:flex-end;flex-direction:row-reverse}
 .msg.msg-new{animation:msgIn .2s ease-out}
 @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.bubble{
-  background:var(--bubble-in);border:1px solid var(--line2);border-radius:6px;
-  padding:6px 9px;min-width:60px;word-break:break-word;user-select:text;
-}
+.bubble{background:var(--bubble-in);border:1px solid var(--line2);border-radius:6px;padding:6px 9px;min-width:60px;word-break:break-word;user-select:text}
 .msg.mine .bubble{background:var(--bubble-out);border-color:rgba(74,118,168,.25)}
 .msg-nick{font-size:12px;font-weight:700;color:var(--vk);margin-bottom:2px}
 body.theme-theme_night .msg-nick{color:#7cb8ff}
@@ -243,57 +138,29 @@ body.theme-theme_night .msg.mine .bubble{color:#eef5fc}
 .msg-meta{font-size:10px;color:var(--muted);margin-top:2px;display:flex;align-items:center;justify-content:flex-end;gap:4px}
 body.theme-theme_night .msg.mine .msg-meta{color:#c0d4e8}
 .reactions{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.react-pill{
-  display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:10px;
-  border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px;cursor:pointer;
-}
+.react-pill{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px;cursor:pointer}
 .react-pill.mine{background:var(--vk);border-color:var(--vk-dark);color:#fff;font-weight:700}
 
-.typing-bar{
-  flex-shrink:0;height:22px;padding:0 12px;display:flex;align-items:center;
-  font-size:11.5px;color:var(--muted);background:var(--surface);border-top:1px solid var(--line2);
-  opacity:1;transition:opacity .15s;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
-}
+.typing-bar{flex-shrink:0;height:22px;padding:0 12px;display:flex;align-items:center;font-size:11.5px;color:var(--muted);background:var(--surface);border-top:1px solid var(--line2);opacity:1;transition:opacity .15s;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .typing-bar.empty{opacity:0;pointer-events:none}
-
-.reply-bar{
-  flex-shrink:0;padding:5px 12px;background:var(--hover);border-top:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;
-}
-.chat-input{
-  flex-shrink:0;padding:8px 10px;border-top:1px solid var(--line);background:var(--surface);
-  display:flex;align-items:center;gap:6px;
-}
+.reply-bar{flex-shrink:0;padding:5px 12px;background:var(--hover);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.chat-input{flex-shrink:0;padding:8px 10px;border-top:1px solid var(--line);background:var(--surface);display:flex;align-items:center;gap:6px}
 .chat-input input[type="text"]{flex:1}
-.scroll-down{
-  position:sticky;bottom:8px;align-self:flex-end;margin-right:4px;
-  width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
-  background:var(--card);color:var(--vk);font-weight:700;cursor:pointer;
-  box-shadow:0 1px 4px rgba(0,0,0,.2);z-index:5;display:none;
-}
+.scroll-down{position:sticky;bottom:8px;align-self:flex-end;margin-right:4px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--vk);font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2);z-index:5;display:none}
 .scroll-down.show{display:grid;place-items:center}
 
 .sticker-drawer{flex-shrink:0;border-top:1px solid var(--line);background:var(--surface);max-height:210px;overflow-y:auto;padding:8px}
 .sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
-.stk-cell{
-  border:1px solid var(--line);border-radius:4px;background:var(--card);padding:4px;
-  cursor:pointer;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;position:relative;
-}
+.stk-cell{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:4px;cursor:pointer;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;position:relative}
 .stk-cell:hover{border-color:var(--vk)}
 .stk-cell.editable{outline:1.5px dashed rgba(198,40,40,.45);outline-offset:-3px}
 .stk-cell img,.stk-cell video{max-width:100%;max-height:100%;object-fit:contain}
 
-.ctx-menu{
-  position:fixed;z-index:100;background:var(--card);border:1px solid var(--line);
-  border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.24);padding:6px;min-width:195px;
-}
+.ctx-menu{position:fixed;z-index:100;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.24);padding:6px;min-width:195px}
 .ctx-reacts{display:flex;gap:4px;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid var(--line2);justify-content:space-between}
 .ctx-reacts button{border:0;background:transparent;font-size:18px;cursor:pointer;padding:2px 4px;border-radius:4px}
 .ctx-reacts button:hover{background:var(--hover)}
-.ctx-item{
-  display:block;width:100%;text-align:left;border:0;background:transparent;
-  padding:6px 8px;border-radius:3px;font-size:13px;cursor:pointer;color:var(--text);
-}
+.ctx-item{display:block;width:100%;text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:3px;font-size:13px;cursor:pointer;color:var(--text)}
 .ctx-item:hover{background:var(--hover)}
 .ctx-item.danger{color:var(--red)}
 
@@ -303,7 +170,6 @@ body.theme-theme_night .msg.mine .msg-meta{color:#c0d4e8}
 .modal .close{border:0;background:transparent;font-size:16px;color:var(--muted);cursor:pointer;padding:2px 6px}
 
 #mapBox{width:100%;height:320px;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
-
 #authScreen{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:16px;z-index:50}
 .auth-box{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px}
 #toastWrap{position:fixed;top:56px;right:12px;z-index:200;display:flex;flex-direction:column;gap:6px;max-width:290px}
@@ -458,6 +324,9 @@ function getUserBadgeHtml(u){
   const b = u?.equipped?.badge;
   return (b && b !== 'none' && u?.inventory?.[b]) ? badgeTagHtml(b) : '';
 }
+function isPackOwner(pack){
+  return !!pack && typeof pack.owner === 'string' && pack.owner === uid;
+}
 
 function svgUrl(bg, fg, icon, text){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" rx="22" fill="${bg}"/><text x="80" y="92" font-size="64" text-anchor="middle">${icon}</text><text x="80" y="136" font-family="Arial,sans-serif" font-weight="bold" font-size="22" fill="${fg}" text-anchor="middle">${text}</text></svg>`;
@@ -493,6 +362,7 @@ const db = getDatabase(app);
 let authMode = 'login', uid = null, profile = null;
 let currentTab = 'chats', activeCid = null, replyTarget = null;
 let stickerDrawerOpen = false, activeStickerPack = 'builtin';
+let isUploadingStickers = false;
 let usersMap = {}, presenceMap = {}, locationsMap = {};
 let chatsMap = {}, chatmetaMap = {}, chatmetaLoaded = false;
 let messagesMap = {}, typingMap = {}, packsMap = {};
@@ -541,7 +411,7 @@ function toast(msg){
   const el = document.createElement('div');
   el.className = 'toast'; el.textContent = msg;
   $('toastWrap').appendChild(el);
-  setTimeout(() => el.remove(), 3200);
+  setTimeout(() => el.remove(), 3400);
 }
 function beep(){
   try{
@@ -588,9 +458,11 @@ function openEditMessageModal(mid){
     ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
     bg.querySelector('#cancelEditMsg').onclick = closeModal;
     bg.querySelector('#saveEditMsg').onclick = async () => {
+      const cur = messagesMap[mid];
+      if(!cur || cur.uid !== uid){ closeModal(); return; }
       const text = ta.value.trim();
       if(!text){ toast('Текст не может быть пустым'); return; }
-      if(text === m.text){ closeModal(); return; }
+      if(text === cur.text){ closeModal(); return; }
       await update(ref(db, `messages/${activeCid}/${mid}`), { text: text.slice(0,2500), editedAt: Date.now() });
       closeModal(); toast('Сообщение изменено');
     };
@@ -598,7 +470,8 @@ function openEditMessageModal(mid){
 }
 
 function openChatSettingsModal(cid){
-  const ch = chatsMap[cid]; if(!ch || ch.owner !== uid || ch.type === 'dm') return;
+  const ch = chatsMap[cid];
+  if(!ch || ch.owner !== uid || ch.type === 'dm'){ toast('Только владелец может менять чат'); return; }
   openModal('Настройки чата', `
     <label class="lbl">Название</label>
     <input type="text" id="editChatName" maxlength="40" value="${esc(ch.title || '')}" />
@@ -611,6 +484,8 @@ function openChatSettingsModal(cid){
     </div>
   `, bg => {
     bg.querySelector('#saveChatBtn').onclick = async () => {
+      const cur = chatsMap[cid];
+      if(!cur || cur.owner !== uid){ toast('Только владелец может менять чат'); closeModal(); return; }
       const title = bg.querySelector('#editChatName').value.trim();
       const desc = bg.querySelector('#editChatDesc').value.trim();
       if(title.length < 2){ toast('Название минимум 2 символа'); return; }
@@ -618,7 +493,9 @@ function openChatSettingsModal(cid){
       updateChatHeaderOnly(); closeModal(); toast('Чат обновлён');
     };
     bg.querySelector('#delChatBtn').onclick = async () => {
-      if(!confirm(`Удалить «${getChatDisplayTitle(cid, ch)}» вместе со всеми сообщениями?`)) return;
+      const cur = chatsMap[cid];
+      if(!cur || cur.owner !== uid){ toast('Только владелец может удалить чат'); closeModal(); return; }
+      if(!confirm(`Удалить «${getChatDisplayTitle(cid, cur)}» вместе со всеми сообщениями?`)) return;
       closeModal(); if(activeCid === cid) closeChat();
       await update(ref(db), { [`chats/${cid}`]: null, [`chatmeta/${cid}`]: null, [`messages/${cid}`]: null, [`typing/${cid}`]: null });
       toast('Чат удалён');
@@ -627,7 +504,8 @@ function openChatSettingsModal(cid){
 }
 
 function openPackSettingsModal(pid){
-  const p = packsMap[pid]; if(!p || p.owner !== uid) return;
+  const p = packsMap[pid];
+  if(!isPackOwner(p)){ toast('Только владелец может менять пак'); return; }
   openModal('Настройки стикерпака', `
     <label class="lbl">Название</label>
     <input type="text" id="editPackName" maxlength="40" value="${esc(p.name || '')}" />
@@ -640,6 +518,7 @@ function openPackSettingsModal(pid){
     </div>
   `, bg => {
     bg.querySelector('#savePackBtn').onclick = async () => {
+      if(!isPackOwner(packsMap[pid])){ toast('Только владелец может менять пак'); closeModal(); return; }
       const name = bg.querySelector('#editPackName').value.trim();
       const desc = bg.querySelector('#editPackDesc').value.trim();
       if(name.length < 2){ toast('Название минимум 2 символа'); return; }
@@ -647,6 +526,7 @@ function openPackSettingsModal(pid){
       closeModal(); toast('Пак обновлён');
     };
     bg.querySelector('#delPackBtn').onclick = async () => {
+      if(!isPackOwner(packsMap[pid])){ toast('Только владелец может удалить пак'); closeModal(); return; }
       if(!confirm(`Удалить стикерпак «${p.name || 'Пак'}» со всеми стикерами?`)) return;
       await remove(ref(db, `stickerpacks/${pid}`));
       if(activeStickerPack === pid) activeStickerPack = 'builtin';
@@ -656,8 +536,10 @@ function openPackSettingsModal(pid){
 }
 
 function openStickerSettingsModal(pid, sid){
-  const p = packsMap[pid], s = p?.stickers?.[sid];
-  if(!s || (s.byUid !== uid && p?.owner !== uid)) return;
+  const p = packsMap[pid];
+  if(!isPackOwner(p)){ toast('Только владелец пака может менять стикер'); return; }
+  const s = p.stickers?.[sid];
+  if(!s) return;
   const isVid = String(s.mime||'').startsWith('video/') || /\.webm(\?|$)/i.test(s.url);
   openModal('Настройки стикера', `
     <div style="display:grid;place-items:center;padding:8px;background:var(--surface);border-radius:4px;margin-bottom:8px">
@@ -672,10 +554,12 @@ function openStickerSettingsModal(pid, sid){
     </div>
   `, bg => {
     bg.querySelector('#saveStkBtn').onclick = async () => {
+      if(!isPackOwner(packsMap[pid])){ toast('Только владелец пака может менять стикер'); closeModal(); return; }
       await update(ref(db, `stickerpacks/${pid}/stickers/${sid}`), { name: bg.querySelector('#editStkName').value.trim().slice(0,40) });
       closeModal(); toast('Стикер обновлён');
     };
     bg.querySelector('#delStkBtn').onclick = async () => {
+      if(!isPackOwner(packsMap[pid])){ toast('Только владелец пака может удалить стикер'); closeModal(); return; }
       if(!confirm('Удалить этот стикер?')) return;
       await remove(ref(db, `stickerpacks/${pid}/stickers/${sid}`));
       closeModal(); toast('Стикер удалён');
@@ -786,21 +670,31 @@ function bindCosmeticButtons(c){
   c.querySelectorAll('[data-equip-slot]').forEach(b => b.onclick = () => equipCosmetic(b.getAttribute('data-equip-slot'), b.getAttribute('data-equip-id')));
 }
 
-/* ============ ЗАГРУЗКА ФАЙЛОВ ============ */
+/* ============ ЗАГРУЗКА ФАЙЛОВ (с таймаутом 10 сек) ============ */
 function fileToDataUrl(file){
-  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+  return new Promise((res, rej) => {
+    const timer = setTimeout(() => rej(new Error('Таймаут чтения файла')), 10000);
+    const r = new FileReader();
+    r.onload = () => { clearTimeout(timer); res(r.result); };
+    r.onerror = () => { clearTimeout(timer); rej(new Error('Ошибка чтения файла')); };
+    r.readAsDataURL(file);
+  });
 }
 function compressImage(file, maxW = 900, quality = 0.78){
   return new Promise(res => {
-    if(file.type === 'image/gif' || file.type === 'image/webp'){ fileToDataUrl(file).then(res).catch(() => res(null)); return; }
+    if(file.type === 'image/gif' || file.type === 'image/webp'){
+      fileToDataUrl(file).then(res).catch(() => res(null)); return;
+    }
+    const timer = setTimeout(() => res(null), 10000);
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
+      clearTimeout(timer);
       const k = Math.min(1, maxW / img.width), c = document.createElement('canvas');
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', quality));
     };
-    img.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    img.onerror = () => { clearTimeout(timer); URL.revokeObjectURL(url); res(null); };
     img.src = url;
   });
 }
@@ -813,7 +707,7 @@ async function uploadImage(file, maxFallbackBytes = LIMITS.maxFallbackImgBytes){
   for(const fn of tries){ try{ const u = await fn(); if(u) return u; }catch{} }
   const fb = await compressImage(file, 640, 0.65);
   if(fb && fb.length <= maxFallbackBytes) return fb;
-  throw new Error('Не удалось загрузить изображение (превышен лимит)');
+  throw new Error('Не удалось загрузить изображение (лимит 750 КБ)');
 }
 async function uploadMediaFile(file){
   if(file.type.startsWith('image/')) return { url: await uploadImage(file, LIMITS.maxFallbackMediaBytes), mime: file.type || 'image/jpeg', name: file.name.slice(0,80) };
@@ -826,7 +720,7 @@ async function uploadMediaFile(file){
   throw new Error('Файл больше 750 КБ и внешний хостинг недоступен');
 }
 
-/* ============ АВТООЧИСТКА (стикеры не трогает) ============ */
+/* ============ АВТООЧИСТКА ============ */
 async function enforceMessageLimit(cid){
   if(!cid) return;
   try{
@@ -887,10 +781,29 @@ async function cleanupOldDailyTasks(){
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
+async function cleanupStickerJunk(){
+  // Чистит битые стикеры (без url) только в паках, принадлежащих текущему пользователю
+  try{
+    const patch = {};
+    for(const [pid, pack] of Object.entries(packsMap)){
+      if(!isPackOwner(pack) || !pack.stickers) continue;
+      for(const [sid, s] of Object.entries(pack.stickers)){
+        if(!s || !s.url || typeof s.url !== 'string' || s.url.length < 10){
+          patch[`stickerpacks/${pid}/stickers/${sid}`] = null;
+        }
+      }
+    }
+    if(Object.keys(patch).length) await update(ref(db), patch);
+  }catch{}
+}
 async function runAutoCleanup(){
   if(!uid) return;
   pruneLocalStorage();
-  const tasks = [enforceActivityLimit(), cleanupAllStaleTyping(), cleanupStaleGeoAndPresence(), cleanupOldDailyTasks(), cleanupOrphans()];
+  const tasks = [
+    enforceActivityLimit(), cleanupAllStaleTyping(),
+    cleanupStaleGeoAndPresence(), cleanupOldDailyTasks(),
+    cleanupOrphans(), cleanupStickerJunk()
+  ];
   if(activeCid) tasks.push(enforceMessageLimit(activeCid));
   await Promise.allSettled(tasks);
 }
@@ -1059,7 +972,10 @@ onAuthStateChanged(auth, async user => {
     chatmetaLoaded = true; updateBadges();
     if(currentTab === 'chats' && !activeCid) render();
   }));
-  addSub(onValue(ref(db, 'stickerpacks'), s => { packsMap = s.val() || {}; if(currentTab === 'stickers') render(); }));
+  addSub(onValue(ref(db, 'stickerpacks'), s => {
+    packsMap = s.val() || {};
+    if(currentTab === 'stickers' && !isUploadingStickers) render();
+  }));
 
   loadOrGenerateDailyTasks(); detectLocation(); startCleanupTimer();
   renderNav(); render();
@@ -1465,30 +1381,33 @@ function updateMapMarkers(){
   }
 }
 
-/* ============ СТИКЕРЫ (без лимита по количеству) ============ */
+/* ============ СТИКЕРЫ (строгие права + надёжная пачка) ============ */
 function renderStickers(c){
+  if(isUploadingStickers) return;
   c._lastHtml = '';
   const packs = Object.entries(packsMap);
   c.innerHTML = `
     <div class="sec-title"><span>Стикерпаки</span><button class="btn sm" id="btnNewPack">+ Создать пак</button></div>
+    <div id="stkUploadStatus" class="muted" style="margin-bottom:8px"></div>
     <div class="card"><b>Стикеры Республики</b> <span class="tag">Встроенный</span><div class="sticker-grid" style="margin-top:8px">${BUILTIN_STICKERS.map(s => `<div class="stk-cell"><img src="${esc(s.url)}"></div>`).join('')}</div></div>
     ${profile?.inventory?.pack_gold ? `<div class="card"><b>Золотой резерв ОНР+ПМР</b> <span class="tag gold">Магазин</span><div class="sticker-grid" style="margin-top:8px">${GOLD_STICKERS.map(s => `<div class="stk-cell"><img src="${esc(s.url)}"></div>`).join('')}</div></div>` : ''}
     ${packs.map(([pid, p]) => {
-      const stkEntries = Object.entries(p.stickers || {}), isOwner = p.owner === uid;
+      const stkEntries = Object.entries(p.stickers || {}), isOwner = isPackOwner(p);
       return `<div class="card">
         <div class="row wrap">
           <b>${esc(p.name||'Пак')}</b> <span class="muted">(${stkEntries.length})</span>
           <span class="spacer"></span>
-          ${isOwner ? `<button class="btn sec sm" data-pack-settings="${esc(pid)}" title="Настройки пака">⋮</button>` : ''}
-          <label class="btn sec sm" style="cursor:pointer;margin:0">+ Файлы<input type="file" multiple accept="image/*,video/webm" data-upload-pack="${esc(pid)}" class="hidden" /></label>
+          ${isOwner ? `
+            <button class="btn sec sm" data-pack-settings="${esc(pid)}" title="Настройки пака">⋮</button>
+            <label class="btn sec sm" style="cursor:pointer;margin:0">+ Файлы<input type="file" multiple accept="image/*,video/webm" data-upload-pack="${esc(pid)}" class="hidden" /></label>
+          ` : `<span class="tag">Чужой пак</span>`}
         </div>
         ${p.desc ? `<div class="muted" style="margin-top:4px">${esc(p.desc)}</div>` : ''}
         <div class="sticker-grid" style="margin-top:8px">
           ${stkEntries.map(([sid, s]) => {
             const v = String(s.mime||'').startsWith('video/') || /\.webm(\?|$)/i.test(s.url);
-            const canEdit = s.byUid === uid || isOwner;
-            return `<div class="stk-cell ${canEdit?'editable':''}" ${canEdit?`data-stk-edit="${esc(pid)}" data-sid="${esc(sid)}" title="Нажми, чтобы изменить или удалить"`:`title="${esc(s.name||'')}"`}>${v?`<video src="${esc(s.url)}" autoplay loop muted playsinline></video>`:`<img src="${esc(s.url)}" referrerpolicy="no-referrer">`}</div>`;
-          }).join('') || '<div class="muted">Добавьте png/jpg/gif/webp/webm</div>'}
+            return `<div class="stk-cell ${isOwner?'editable':''}" ${isOwner?`data-stk-edit="${esc(pid)}" data-sid="${esc(sid)}" title="Нажми, чтобы изменить или удалить"`:`title="${esc(s.name||'')}"`}>${v?`<video src="${esc(s.url)}" autoplay loop muted playsinline></video>`:`<img src="${esc(s.url)}" referrerpolicy="no-referrer">`}</div>`;
+          }).join('') || '<div class="muted">Пока пусто</div>'}
         </div>
       </div>`;
     }).join('')}`;
@@ -1511,18 +1430,47 @@ function renderStickers(c){
   c.querySelectorAll('[data-stk-edit]').forEach(el => el.onclick = () => openStickerSettingsModal(el.getAttribute('data-stk-edit'), el.getAttribute('data-sid')));
   c.querySelectorAll('[data-upload-pack]').forEach(inp => {
     inp.onchange = async e => {
-      const pid = inp.getAttribute('data-upload-pack'), files = Array.from(e.target.files || []);
-      e.target.value = ''; if(!files.length) return;
-      toast(`Загружаю ${files.length} файл(ов)…`);
+      const pid = inp.getAttribute('data-upload-pack');
+      if(!isPackOwner(packsMap[pid])){ toast('Только владелец может добавлять стикеры'); e.target.value = ''; return; }
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      if(!files.length) return;
+
+      isUploadingStickers = true;
+      inp.disabled = true;
+      const st = $('stkUploadStatus');
       let ok = 0;
-      for(const f of files){
+      const fails = [];
+
+      for(let i = 0; i < files.length; i++){
+        const f = files[i];
+        if(st) st.textContent = `Загружаю ${i+1}/${files.length}: ${f.name}…`;
         try{
           const media = await uploadMediaFile(f);
-          await push(ref(db, `stickerpacks/${pid}/stickers`), { url: media.url, mime: media.mime, name: f.name.slice(0,40), by: profile.nick, byUid: uid, ts: Date.now() });
+          await push(ref(db, `stickerpacks/${pid}/stickers`), {
+            url: media.url,
+            mime: media.mime || 'image/png',
+            name: (f.name || `стикер ${i+1}`).slice(0, 40),
+            by: profile.nick,
+            byUid: uid,
+            ts: Date.now()
+          });
           ok++;
-        }catch{}
+        }catch(err){
+          const msg = err?.code || err?.message || 'ошибка';
+          fails.push(`${f.name}: ${msg}`);
+          console.warn('[sticker upload error]', f.name, err);
+        }
+        if(i < files.length - 1) await new Promise(r => setTimeout(r, 250));
       }
-      toast(`Добавлено: ${ok}/${files.length}`);
+
+      isUploadingStickers = false;
+      renderStickers($('content'));
+      if(fails.length){
+        toast(`Готово: ${ok}/${files.length}. Ошибок: ${fails.length} (подробности в F12)`);
+      }else{
+        toast(`Добавлено: ${ok}/${files.length}`);
+      }
     };
   });
 }
