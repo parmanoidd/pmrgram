@@ -22,9 +22,11 @@
   --muted:#65676b;
   --bubble-in:#f0f2f5;
   --bubble-out:#dce8f5;
+  --surface:#fafbfc;
+  --hover:#f5f7fa;
   --r:4px;
 }
-body.theme-kremlin{
+body.theme-theme_kremlin{
   --vk:#8b1a1a;
   --vk-dark:#681111;
   --bg:#f2ece0;
@@ -33,6 +35,36 @@ body.theme-kremlin{
   --line2:#ede3cc;
   --bubble-in:#f4eee0;
   --bubble-out:#f5e1df;
+  --surface:#fbf6e9;
+  --hover:#f5eedc;
+}
+body.theme-theme_ussr{
+  --vk:#b71c1c;
+  --vk-dark:#7f0000;
+  --bg:#e9e1cf;
+  --card:#fbf6ea;
+  --line:#d5c7a7;
+  --line2:#e5dac0;
+  --text:#2b2114;
+  --muted:#6e5e46;
+  --bubble-in:#f0e7d4;
+  --bubble-out:#f7deda;
+  --surface:#f5eee0;
+  --hover:#ede4cf;
+}
+body.theme-theme_night{
+  --vk:#2b5278;
+  --vk-dark:#17212b;
+  --bg:#0e1621;
+  --card:#17212b;
+  --line:#242f3d;
+  --line2:#1f2a36;
+  --text:#e4ecf2;
+  --muted:#7d8b99;
+  --bubble-in:#182533;
+  --bubble-out:#2b5278;
+  --surface:#141e27;
+  --hover:#1d2a38;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden}
@@ -80,8 +112,8 @@ body{
   padding:7px 10px;border-radius:3px;border:0;background:transparent;
   color:var(--text);font-size:13px;cursor:pointer;text-align:left;width:100%;
 }
-.nav-item:hover{background:rgba(74,118,168,.1)}
-.nav-item.active{background:#fff;border:1px solid var(--line);font-weight:600;color:var(--vk)}
+.nav-item:hover{background:rgba(74,118,168,.12)}
+.nav-item.active{background:var(--card);border:1px solid var(--line);font-weight:600;color:var(--vk)}
 .badge{
   min-width:18px;height:18px;padding:0 5px;border-radius:9px;
   background:var(--red);color:#fff;font-size:11px;font-weight:700;
@@ -105,14 +137,14 @@ body{
   .vk-side{display:none}
   .vk-main{border-radius:0;border-left:0;border-right:0;border-top:0}
   .vk-bottom{
-    display:flex;flex-shrink:0;background:#fff;border-top:1px solid var(--line);
+    display:flex;flex-shrink:0;background:var(--card);border-top:1px solid var(--line);
     height:52px;z-index:20;
   }
   .vk-bottom .nav-item{
     flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:10px;
     padding:4px 2px;position:relative;border:0;border-radius:0;
   }
-  .vk-bottom .nav-item.active{background:#f5f7fa;border:0;border-top:2px solid var(--vk)}
+  .vk-bottom .nav-item.active{background:var(--hover);border:0;border-top:2px solid var(--vk)}
   .vk-bottom .badge{position:absolute;top:4px;right:16%;min-width:15px;height:15px;font-size:10px;padding:0 3px}
 }
 
@@ -121,6 +153,10 @@ body{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   font-size:15px;font-weight:700;padding-bottom:8px;margin-bottom:10px;
   border-bottom:1px solid var(--line2);
+}
+.sub-head{
+  font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.4px;margin:12px 0 6px;
 }
 .row{display:flex;align-items:center;gap:8px}
 .row.wrap{flex-wrap:wrap}
@@ -134,55 +170,67 @@ body{
   background:var(--vk);color:#fff;border:1px solid var(--vk-dark);
   border-radius:3px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;
 }
-.btn:hover{filter:brightness(1.06)}
+.btn:hover{filter:brightness(1.08)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
-.btn.sec{background:#e5ebf1;color:var(--vk-dark);border-color:#c8d4e0}
+.btn.sec{background:var(--surface);color:var(--text);border-color:var(--line)}
 .btn.red{background:var(--red);border-color:var(--red2);color:#fff}
 .btn.green{background:var(--green);border-color:#1b5e20;color:#fff}
 .btn.sm{padding:4px 8px;font-size:12px}
 input[type="text"],input[type="password"],textarea,select{
   width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:3px;
-  font:inherit;font-size:13px;background:#fff;color:var(--text);outline:none;
+  font:inherit;font-size:13px;background:var(--card);color:var(--text);outline:none;
 }
 input:focus,textarea:focus,select:focus{border-color:var(--vk)}
 label.lbl{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px;font-weight:600}
 
-/* ===== Аватары и списки ===== */
+/* ===== Аватары, рамки и списки ===== */
 .ava{
   width:38px;height:38px;border-radius:4px;flex-shrink:0;
-  background:#e1e7ee;color:var(--vk-dark);font-weight:700;font-size:14px;
-  display:grid;place-items:center;overflow:hidden;position:relative;border:1px solid var(--line);
+  background:var(--surface);color:var(--vk);font-weight:700;font-size:14px;
+  display:grid;place-items:center;overflow:hidden;position:relative;border:2px solid var(--line);
 }
 .ava img{width:100%;height:100%;object-fit:cover;display:block}
 .ava.sm{width:30px;height:30px;font-size:12px}
 .ava.lg{width:64px;height:64px;font-size:22px}
+.ava.frame-frame_gold{border:2px solid #d9a426;box-shadow:0 0 0 2px rgba(217,164,38,.35)}
+.ava.frame-frame_red{border:2px solid #c62828;box-shadow:0 0 0 2px rgba(198,40,40,.3)}
+.ava.frame-frame_neon{border:2px solid #00bcd4;box-shadow:0 0 8px rgba(0,188,212,.6)}
 .dot-on{
   position:absolute;right:1px;bottom:1px;width:9px;height:9px;border-radius:50%;
-  background:#43a047;border:2px solid #fff;
+  background:#43a047;border:2px solid var(--card);
 }
 .list-item{
   display:flex;align-items:center;gap:10px;padding:8px;border:1px solid transparent;
   border-bottom-color:var(--line2);cursor:pointer;border-radius:3px;
 }
-.list-item:hover{background:#f5f7fa}
+.list-item:hover{background:var(--hover)}
 .list-body{flex:1;min-width:0}
 .list-title{font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .list-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .list-right{text-align:right;font-size:11px;color:var(--muted);flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 
+/* ===== Переключатель косметики ===== */
+.chip-btn{
+  padding:5px 10px;border-radius:4px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font-size:12px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+}
+.chip-btn:hover{border-color:var(--vk)}
+.chip-btn.active{background:var(--vk);border-color:var(--vk-dark);color:#fff}
+
 /* ===== Чат ===== */
 .chat-head{
   flex-shrink:0;padding:8px 12px;border-bottom:1px solid var(--line);
-  background:#fafbfc;display:flex;align-items:center;gap:8px;
+  background:var(--surface);display:flex;align-items:center;gap:8px;
 }
 .chat-msgs{
   flex:1;min-height:0;overflow-y:auto;padding:10px 12px;
   display:flex;flex-direction:column;gap:4px;scrollbar-gutter:stable;
-  background:#fff;position:relative;
+  background:var(--card);position:relative;
 }
 .date-sep{
   align-self:center;margin:8px 0;padding:2px 10px;border-radius:10px;
-  background:#eef1f4;color:var(--muted);font-size:11px;font-weight:600;
+  background:var(--line2);color:var(--muted);font-size:11px;font-weight:600;
 }
 .msg{
   max-width:78%;align-self:flex-start;display:flex;gap:6px;align-items:flex-end;
@@ -196,13 +244,15 @@ label.lbl{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px;font-
   background:var(--bubble-in);border:1px solid var(--line2);border-radius:6px;
   padding:6px 9px;min-width:60px;word-break:break-word;user-select:text;
 }
-.msg.mine .bubble{background:var(--bubble-out);border-color:#c6d8ec}
-.msg-nick{font-size:12px;font-weight:700;color:var(--vk-dark);margin-bottom:2px}
+.msg.mine .bubble{background:var(--bubble-out);border-color:rgba(74,118,168,.25)}
+.msg-nick{font-size:12px;font-weight:700;color:var(--vk);margin-bottom:2px}
+body.theme-theme_night .msg-nick{color:#7cb8ff}
+body.theme-theme_night .msg.mine .bubble{color:#eef5fc}
 .msg-reply{
-  border-left:2px solid var(--vk);background:rgba(74,118,168,.08);
+  border-left:2px solid var(--vk);background:rgba(74,118,168,.1);
   padding:3px 6px;border-radius:2px;margin-bottom:4px;font-size:12px;
 }
-.msg-reply .rn{font-weight:700;color:var(--vk-dark);font-size:11px}
+.msg-reply .rn{font-weight:700;font-size:11px}
 .msg-text{font-size:13.5px;line-height:1.38;white-space:pre-wrap}
 .msg-media{margin-top:4px;max-width:260px;border-radius:4px;display:block}
 .msg-media img,.msg-media video{max-width:260px;max-height:260px;border-radius:4px;display:block;border:1px solid var(--line)}
@@ -212,65 +262,64 @@ label.lbl{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px;font-
   font-size:10px;color:var(--muted);margin-top:2px;
   display:flex;align-items:center;justify-content:flex-end;gap:4px;
 }
+body.theme-theme_night .msg.mine .msg-meta{color:#c0d4e8}
 .reactions{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .react-pill{
   display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:10px;
-  border:1px solid var(--line);background:#fff;font-size:12px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--text);font-size:12px;cursor:pointer;
 }
-.react-pill.mine{background:#e3eef9;border-color:var(--vk);color:var(--vk-dark);font-weight:700}
+.react-pill.mine{background:var(--vk);border-color:var(--vk-dark);color:#fff;font-weight:700}
 
 /* Фиксированная высота строки «печатает…» — 0 прыжков */
 .typing-bar{
   flex-shrink:0;height:22px;padding:0 12px;display:flex;align-items:center;
-  font-size:11.5px;color:var(--muted);background:#fafbfc;border-top:1px solid var(--line2);
+  font-size:11.5px;color:var(--muted);background:var(--surface);border-top:1px solid var(--line2);
   opacity:1;transition:opacity .15s;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
 }
 .typing-bar.empty{opacity:0;pointer-events:none}
 
 .reply-bar{
-  flex-shrink:0;padding:5px 12px;background:#eef4fb;border-top:1px solid #c6d8ec;
+  flex-shrink:0;padding:5px 12px;background:var(--hover);border-top:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;
 }
 .chat-input{
-  flex-shrink:0;padding:8px 10px;border-top:1px solid var(--line);background:#fafbfc;
+  flex-shrink:0;padding:8px 10px;border-top:1px solid var(--line);background:var(--surface);
   display:flex;align-items:center;gap:6px;
 }
 .chat-input input[type="text"]{flex:1}
 .scroll-down{
   position:sticky;bottom:8px;align-self:flex-end;margin-right:4px;
   width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
-  background:#fff;color:var(--vk);font-weight:700;cursor:pointer;
-  box-shadow:0 1px 4px rgba(0,0,0,.15);z-index:5;display:none;
+  background:var(--card);color:var(--vk);font-weight:700;cursor:pointer;
+  box-shadow:0 1px 4px rgba(0,0,0,.2);z-index:5;display:none;
 }
 .scroll-down.show{display:grid;place-items:center}
 
 /* ===== Стикеры и меню ===== */
 .sticker-drawer{
-  flex-shrink:0;border-top:1px solid var(--line);background:#f7f9fb;
+  flex-shrink:0;border-top:1px solid var(--line);background:var(--surface);
   max-height:210px;overflow-y:auto;padding:8px;
 }
 .sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
 .stk-cell{
-  border:1px solid var(--line);border-radius:4px;background:#fff;padding:4px;
+  border:1px solid var(--line);border-radius:4px;background:var(--card);padding:4px;
   cursor:pointer;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;
 }
 .stk-cell:hover{border-color:var(--vk)}
 .stk-cell img,.stk-cell video{max-width:100%;max-height:100%;object-fit:contain}
 
 .ctx-menu{
-  position:fixed;z-index:100;background:#fff;border:1px solid var(--line);
-  border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.18);padding:6px;min-width:190px;
+  position:fixed;z-index:100;background:var(--card);border:1px solid var(--line);
+  border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.24);padding:6px;min-width:190px;
 }
 .ctx-reacts{display:flex;gap:4px;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid var(--line2);justify-content:space-between}
-.ctx-reacts button{
-  border:0;background:transparent;font-size:18px;cursor:pointer;padding:2px 4px;border-radius:4px;
-}
-.ctx-reacts button:hover{background:#eef1f4}
+.ctx-reacts button{border:0;background:transparent;font-size:18px;cursor:pointer;padding:2px 4px;border-radius:4px}
+.ctx-reacts button:hover{background:var(--hover)}
 .ctx-item{
   display:block;width:100%;text-align:left;border:0;background:transparent;
   padding:6px 8px;border-radius:3px;font-size:13px;cursor:pointer;color:var(--text);
 }
-.ctx-item:hover{background:#eef4fb}
+.ctx-item:hover{background:var(--hover)}
 .ctx-item.danger{color:var(--red)}
 
 /* ===== Карта ===== */
@@ -281,21 +330,21 @@ label.lbl{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px;font-
   position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;padding:16px;z-index:50;
 }
 .auth-box{
-  width:100%;max-width:360px;background:#fff;border:1px solid var(--line);
+  width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);
   border-radius:4px;padding:18px;
 }
 #toastWrap{position:fixed;top:56px;right:12px;z-index:200;display:flex;flex-direction:column;gap:6px;max-width:290px}
 .toast{
   background:#1c1e21;color:#fff;padding:8px 12px;border-radius:4px;font-size:12.5px;
-  box-shadow:0 4px 12px rgba(0,0,0,.22);border-left:3px solid var(--gold);
+  box-shadow:0 4px 12px rgba(0,0,0,.28);border-left:3px solid var(--gold);
 }
 .tag{
   display:inline-block;padding:1px 6px;border-radius:3px;font-size:10.5px;font-weight:700;
-  background:#e8eef5;color:var(--vk-dark);
+  background:var(--line2);color:var(--text);
 }
 .tag.gold{background:#fff3cd;color:#8a6200;border:1px solid #f0d57a}
-.tag.red{background:#fdecea;color:var(--red)}
-.tag.green{background:#e8f5e9;color:var(--green)}
+.tag.red{background:#fdecea;color:#b71c1c}
+.tag.green{background:#e8f5e9;color:#1b5e20}
 .hidden{display:none!important}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media (max-width:520px){.grid2{grid-template-columns:1fr}}
@@ -399,6 +448,14 @@ const LIMITS = {
   maxFallbackAvatarBytes: 280 * 1024
 };
 
+const STARTER_CHATS = [
+  { id:'general', type:'channel', title:'Площадь Республики', desc:'Главный чат ПМРграм' },
+  { id:'news', type:'channel', title:'Вестник ПМР', desc:'Новости, объявления и сводки' },
+  { id:'flood', type:'group', title:'Курилка', desc:'Свободное общение обо всём' },
+  { id:'memes', type:'group', title:'Мемы и стикеры', desc:'Юмор, гифки и новые паки' },
+  { id:'odessa', type:'group', title:'Одесса — Привоз', desc:'Привет от Чёрного моря' }
+];
+
 const QUICK_REACTS = ['❤️','👍','🔥','😂','⭐','🫡'];
 const TABS = [
   { id:'chats', label:'Чаты', icon:'💬' },
@@ -409,12 +466,41 @@ const TABS = [
   { id:'shop', label:'Магазин', icon:'🛒' },
   { id:'profile', label:'Профиль', icon:'👤' }
 ];
+
 const SHOP_ITEMS = [
-  { id:'theme_kremlin', name:'Тема «Кремль»', desc:'Бордово-золотое оформление', rub:120, onr:0 },
-  { id:'badge_guard', name:'Значок Гвардии', desc:'Красная метка рядом с ником', rub:150, onr:0 },
-  { id:'pack_gold', name:'Пак «Золотой резерв ОНР+ПМР»', desc:'Открывает бонусный пак стикеров', rub:200, onr:15 },
-  { id:'frame_gold', name:'Золотая рамка', desc:'Подсветка профиля в каталоге', rub:180, onr:10 }
+  { id:'theme_kremlin', slot:'theme', name:'Тема «Кремль»', desc:'Бордово-золотое оформление', rub:120, onr:0 },
+  { id:'theme_ussr', slot:'theme', name:'Тема «СССР 1961»', desc:'Тёплый пергамент и кумач', rub:140, onr:5 },
+  { id:'theme_night', slot:'theme', name:'Тема «Ночной Тирасполь»', desc:'Спокойная тёмная тема', rub:160, onr:5 },
+  { id:'frame_gold', slot:'frame', name:'Золотая рамка', desc:'Золотая окантовка аватара', rub:150, onr:5 },
+  { id:'frame_red', slot:'frame', name:'Гвардейская рамка', desc:'Алая окантовка аватара', rub:130, onr:0 },
+  { id:'frame_neon', slot:'frame', name:'Рамка «Днестр неон»', desc:'Бирюзовое свечение аватара', rub:180, onr:10 },
+  { id:'badge_guard', slot:'badge', name:'Значок «ГВАРДИЯ»', desc:'Красная метка рядом с ником', rub:150, onr:0 },
+  { id:'badge_hero', slot:'badge', name:'Значок «ГЕРОЙ ПМР»', desc:'Золотая метка рядом с ником', rub:240, onr:15 },
+  { id:'pack_gold', slot:'pack', name:'Пак «Золотой резерв ОНР+ПМР»', desc:'Открывает бонусный пак стикеров', rub:200, onr:15 }
 ];
+
+const COSMETIC_DEFAULTS = {
+  theme: { id:'default', name:'Классика ВК' },
+  frame: { id:'none', name:'Без рамки' },
+  badge: { id:'none', name:'Без значка' }
+};
+
+function badgeTagHtml(badgeId){
+  if(badgeId === 'badge_guard') return '<span class="tag red">ГВАРДИЯ</span>';
+  if(badgeId === 'badge_hero') return '<span class="tag gold">ГЕРОЙ ПМР</span>';
+  return '';
+}
+
+function getUserFrameClass(u){
+  const f = u?.equipped?.frame;
+  if(f && f !== 'none' && u?.inventory?.[f]) return `frame-${f}`;
+  return '';
+}
+function getUserBadgeHtml(u){
+  const b = u?.equipped?.badge;
+  if(b && b !== 'none' && u?.inventory?.[b]) return badgeTagHtml(b);
+  return '';
+}
 
 function svgUrl(bg, fg, icon, text){
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="160" height="160" rx="22" fill="${bg}"/><text x="80" y="92" font-size="64" text-anchor="middle">${icon}</text><text x="80" y="136" font-family="Arial,sans-serif" font-weight="bold" font-size="22" fill="${fg}" text-anchor="middle">${text}</text></svg>`;
@@ -558,7 +644,7 @@ function pruneLocalStorage(){
       const m = getLastReadMap();
       let changed = false;
       for(const cid of Object.keys(m)){
-        if(!chatsMap[cid]){ delete m[cid]; changed = true; }
+        if(!chatsMap[cid] && !chatmetaMap[cid]){ delete m[cid]; changed = true; }
       }
       if(changed) localStorage.setItem(readKey(), JSON.stringify(m));
     }
@@ -603,7 +689,7 @@ function getPeerNick(cid, chat){
 function getChatDisplayTitle(cid, chat){
   if(!chat && cid) chat = chatsMap[cid];
   if(chat?.type === 'dm' || (cid && cid.startsWith('dm_'))) return getPeerNick(cid, chat);
-  return chat?.title || 'Чат';
+  return chat?.title || chatmetaMap[cid]?.name || 'Чат';
 }
 
 function getChatAvatarHtml(cid, chat, sm = false){
@@ -613,16 +699,15 @@ function getChatAvatarHtml(cid, chat, sm = false){
     const peerUid = getPeerUid(cid, chat);
     const u = peerUid ? usersMap[peerUid] : null;
     const nick = getPeerNick(cid, chat);
+    const frame = getUserFrameClass(u);
     const online = peerUid && presenceMap[peerUid]?.online;
-    return `<div class="${cls}">${u?.avatar ? `<img src="${esc(u.avatar)}" referrerpolicy="no-referrer">` : esc(nick.slice(0,2).toUpperCase())}${online ? '<span class="dot-on"></span>' : ''}</div>`;
+    return `<div class="${cls} ${frame}">${u?.avatar ? `<img src="${esc(u.avatar)}" referrerpolicy="no-referrer">` : esc(nick.slice(0,2).toUpperCase())}${online ? '<span class="dot-on"></span>' : ''}</div>`;
   }
   const title = getChatDisplayTitle(cid, chat);
   return `<div class="${cls}">${chat?.type === 'channel' ? '📢' : esc(title.slice(0,2).toUpperCase())}</div>`;
 }
 
-function emptyDaily(){
-  return { msgs:0, reacts:0, stickers:0, media:0 };
-}
+function emptyDaily(){ return { msgs:0, reacts:0, stickers:0, media:0 }; }
 function ensureDailyFresh(){
   if(!profile) return;
   const t = todayKey();
@@ -631,6 +716,57 @@ function ensureDailyFresh(){
     profile.daily = emptyDaily();
     if(uid) update(ref(db, `users/${uid}`), { dailyDate: t, daily: profile.daily }).catch(()=>{});
   }
+}
+
+/* ============ ЭКИПИРОВКА ТЕМ / РАМОК / ЗНАЧКОВ ============ */
+function applyTheme(){
+  const t = profile?.equipped?.theme || 'default';
+  const valid = t === 'default' || !!profile?.inventory?.[t];
+  document.body.className = valid && t !== 'default' ? `theme-${t}` : '';
+}
+
+async function equipCosmetic(slot, itemId){
+  if(!uid || !profile) return;
+  profile.equipped = { ...(profile.equipped || {}), [slot]: itemId };
+  applyTheme();
+  await update(ref(db, `users/${uid}`), { [`equipped/${slot}`]: itemId });
+  toast('Внешний вид обновлён');
+  render();
+}
+
+function renderCosmeticSwitchers(){
+  const inv = profile?.inventory || {};
+  const eq = profile?.equipped || {};
+  const curTheme = eq.theme || 'default';
+  const curFrame = eq.frame || 'none';
+  const curBadge = eq.badge || 'none';
+
+  const ownedThemes = [COSMETIC_DEFAULTS.theme, ...SHOP_ITEMS.filter(i => i.slot === 'theme' && inv[i.id])];
+  const ownedFrames = [COSMETIC_DEFAULTS.frame, ...SHOP_ITEMS.filter(i => i.slot === 'frame' && inv[i.id])];
+  const ownedBadges = [COSMETIC_DEFAULTS.badge, ...SHOP_ITEMS.filter(i => i.slot === 'badge' && inv[i.id])];
+
+  return `
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:6px">Оформление (переключение купленного)</div>
+      <div class="sub-head" style="margin-top:4px">Тема</div>
+      <div class="row wrap" style="gap:6px">
+        ${ownedThemes.map(t => `<button class="chip-btn ${curTheme===t.id?'active':''}" data-equip-slot="theme" data-equip-id="${t.id}">${curTheme===t.id?'✓ ':''}${esc(t.name.replace(/^Тема\s*/,''))}</button>`).join('')}
+      </div>
+      <div class="sub-head">Рамка аватара</div>
+      <div class="row wrap" style="gap:6px">
+        ${ownedFrames.map(f => `<button class="chip-btn ${curFrame===f.id?'active':''}" data-equip-slot="frame" data-equip-id="${f.id}">${curFrame===f.id?'✓ ':''}${esc(f.name.replace(/^Рамка\s*/,''))}</button>`).join('')}
+      </div>
+      <div class="sub-head">Значок возле ника</div>
+      <div class="row wrap" style="gap:6px">
+        ${ownedBadges.map(b => `<button class="chip-btn ${curBadge===b.id?'active':''}" data-equip-slot="badge" data-equip-id="${b.id}">${curBadge===b.id?'✓ ':''}${esc(b.name.replace(/^Значок\s*/,''))}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function bindCosmeticButtons(container){
+  container.querySelectorAll('[data-equip-slot]').forEach(b => {
+    b.onclick = () => equipCosmetic(b.getAttribute('data-equip-slot'), b.getAttribute('data-equip-id'));
+  });
 }
 
 /* ============ ЗАГРУЗКА ФАЙЛОВ ============ */
@@ -665,43 +801,34 @@ function compressImage(file, maxW = 900, quality = 0.78){
 }
 
 async function uploadImage(file, maxFallbackBytes = LIMITS.maxFallbackImgBytes){
-  const isAnim = file.type === 'image/gif' || file.type === 'image/webp';
-  const tries = [];
-  if(isAnim){
-    tries.push(async () => {
+  const tries = [
+    async () => {
       const fd = new FormData();
       fd.append('image', file);
       const r = await fetch(`${IMGBB_URL}?key=${IMGBB_KEY}`, { method:'POST', body: fd });
       const j = await r.json();
       return j?.data?.url || null;
-    });
-  }
-  tries.push(async () => {
-    const fd = new FormData();
-    fd.append('image', file);
-    const r = await fetch(`${IMGBB_URL}?key=${IMGBB_KEY}`, { method:'POST', body: fd });
-    const j = await r.json();
-    return j?.data?.url || null;
-  });
-  tries.push(async () => {
-    const dataUrl = await compressImage(file, 1024, 0.82);
-    if(!dataUrl) return null;
-    const fd = new FormData();
-    fd.append('image', dataUrl.split(',')[1]);
-    const r = await fetch(`${IMGBB_URL}?key=${IMGBB_KEY}`, { method:'POST', body: fd });
-    const j = await r.json();
-    return j?.data?.url || null;
-  });
-  tries.push(async () => {
-    const dataUrl = await compressImage(file, 800, 0.72);
-    if(!dataUrl) return null;
-    const fd = new FormData();
-    fd.append('key', IMGBB_KEY);
-    fd.append('image', dataUrl.split(',')[1]);
-    const r = await fetch(IMGBB_URL, { method:'POST', body: fd });
-    const j = await r.json();
-    return j?.data?.url || null;
-  });
+    },
+    async () => {
+      const dataUrl = await compressImage(file, 1024, 0.82);
+      if(!dataUrl) return null;
+      const fd = new FormData();
+      fd.append('image', dataUrl.split(',')[1]);
+      const r = await fetch(`${IMGBB_URL}?key=${IMGBB_KEY}`, { method:'POST', body: fd });
+      const j = await r.json();
+      return j?.data?.url || null;
+    },
+    async () => {
+      const dataUrl = await compressImage(file, 800, 0.72);
+      if(!dataUrl) return null;
+      const fd = new FormData();
+      fd.append('key', IMGBB_KEY);
+      fd.append('image', dataUrl.split(',')[1]);
+      const r = await fetch(IMGBB_URL, { method:'POST', body: fd });
+      const j = await r.json();
+      return j?.data?.url || null;
+    }
+  ];
   for(const fn of tries){
     try{ const u = await fn(); if(u) return u; }catch{}
   }
@@ -732,7 +859,7 @@ async function uploadMediaFile(file){
   throw new Error('Файл больше 750 КБ и внешний хостинг недоступен');
 }
 
-/* ============ АВТООЧИСТКА СТАРЫХ ДАННЫХ ============ */
+/* ============ АВТООЧИСТКА ============ */
 async function enforceMessageLimit(cid){
   if(!cid) return;
   try{
@@ -749,14 +876,11 @@ async function enforceMessageLimit(cid){
       const ts = item.val?.ts || 0;
       const isOld = ts > 0 && ts < now - LIMITS.msgMaxAgeMs;
       const canTrim = item.val?.uid === uid || owner === uid;
-      if(isOld || (excess && canTrim && idx < 15)){
-        patch[`messages/${cid}/${item.key}`] = null;
-      }
+      if(isOld || (excess && canTrim && idx < 15)) patch[`messages/${cid}/${item.key}`] = null;
     });
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
-
 async function cleanupAllStaleTyping(){
   try{
     const snap = await get(ref(db, 'typing'));
@@ -764,16 +888,12 @@ async function cleanupAllStaleTyping(){
     const now = Date.now(), patch = {};
     snap.forEach(chatSnap => {
       chatSnap.forEach(userSnap => {
-        const ts = userSnap.val()?.ts || 0;
-        if(ts < now - LIMITS.typingStaleMs){
-          patch[`typing/${chatSnap.key}/${userSnap.key}`] = null;
-        }
+        if((userSnap.val()?.ts || 0) < now - LIMITS.typingStaleMs) patch[`typing/${chatSnap.key}/${userSnap.key}`] = null;
       });
     });
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
-
 async function enforceActivityLimit(){
   try{
     const now = Date.now(), patch = {};
@@ -789,76 +909,36 @@ async function enforceActivityLimit(){
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
-
 async function cleanupStaleGeoAndPresence(){
   try{
     const now = Date.now(), patch = {};
-    const [locSnap, presSnap] = await Promise.all([
-      get(ref(db, 'locations')),
-      get(ref(db, 'presence'))
-    ]);
-    if(locSnap.exists()){
-      locSnap.forEach(ch => {
-        const ts = ch.val()?.ts || 0;
-        if(ts > 0 && ts < now - LIMITS.locStaleMs) patch[`locations/${ch.key}`] = null;
-      });
-    }
-    if(presSnap.exists()){
-      presSnap.forEach(ch => {
-        const v = ch.val() || {};
-        if(v.online === false && v.ts > 0 && v.ts < now - LIMITS.presenceStaleMs){
-          patch[`presence/${ch.key}`] = null;
-        }
-      });
-    }
+    const [locSnap, presSnap] = await Promise.all([get(ref(db, 'locations')), get(ref(db, 'presence'))]);
+    if(locSnap.exists()) locSnap.forEach(ch => { if((ch.val()?.ts || 0) < now - LIMITS.locStaleMs) patch[`locations/${ch.key}`] = null; });
+    if(presSnap.exists()) presSnap.forEach(ch => { const v = ch.val()||{}; if(v.online===false && (v.ts||0) < now - LIMITS.presenceStaleMs) patch[`presence/${ch.key}`] = null; });
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
-
 async function cleanupOrphans(){
-  const knownUsers = Object.keys(usersMap);
-  if(!knownUsers.length) return; // страховка: не чистить до загрузки users
-  const userSet = new Set(knownUsers);
-  const now = Date.now(), patch = {};
+  const known = Object.keys(usersMap);
+  if(!known.length) return;
+  const setU = new Set(known), now = Date.now(), patch = {};
   try{
-    const [locSnap, presSnap] = await Promise.all([
-      get(ref(db, 'locations')),
-      get(ref(db, 'presence'))
-    ]);
-    if(locSnap.exists()){
-      locSnap.forEach(ch => {
-        const ts = ch.val()?.ts || 0;
-        if(!userSet.has(ch.key) && ts < now - LIMITS.locStaleMs){
-          patch[`locations/${ch.key}`] = null;
-        }
-      });
-    }
-    if(presSnap.exists()){
-      presSnap.forEach(ch => {
-        const v = ch.val() || {};
-        if(!userSet.has(ch.key) && v.online === false && (v.ts || 0) < now - LIMITS.presenceStaleMs){
-          patch[`presence/${ch.key}`] = null;
-        }
-      });
-    }
+    const [locSnap, presSnap] = await Promise.all([get(ref(db, 'locations')), get(ref(db, 'presence'))]);
+    if(locSnap.exists()) locSnap.forEach(ch => { if(!setU.has(ch.key) && (ch.val()?.ts||0) < now - LIMITS.locStaleMs) patch[`locations/${ch.key}`] = null; });
+    if(presSnap.exists()) presSnap.forEach(ch => { const v = ch.val()||{}; if(!setU.has(ch.key) && v.online===false && (v.ts||0) < now - LIMITS.presenceStaleMs) patch[`presence/${ch.key}`] = null; });
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
-
 async function cleanupOldDailyTasks(){
   try{
     const cutoff = Date.now() - LIMITS.dailyTasksKeepDays * 86400000;
     const snap = await get(ref(db, 'dailyTasks'));
     if(!snap.exists()) return;
     const patch = {};
-    snap.forEach(ch => {
-      const ts = ch.val()?.ts || 0;
-      if(ts > 0 && ts < cutoff) patch[`dailyTasks/${ch.key}`] = null;
-    });
+    snap.forEach(ch => { const ts = ch.val()?.ts || 0; if(ts > 0 && ts < cutoff) patch[`dailyTasks/${ch.key}`] = null; });
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
-
 async function enforceStickerLimit(pid){
   if(!pid) return;
   try{
@@ -866,42 +946,31 @@ async function enforceStickerLimit(pid){
     if(!snap.exists() || snap.size <= LIMITS.stickersPerPack) return;
     const list = [];
     snap.forEach(ch => list.push({ key: ch.key, val: ch.val() }));
-    list.sort((a,b) => (a.val?.ts || 0) - (b.val?.ts || 0));
-    const over = list.length - LIMITS.stickersPerPack;
+    list.sort((a,b) => (a.val?.ts||0) - (b.val?.ts||0));
     const patch = {};
-    for(let i = 0; i < over; i++){
+    for(let i = 0; i < list.length - LIMITS.stickersPerPack; i++){
       const it = list[i];
-      if(it.val?.byUid === uid || packsMap[pid]?.owner === uid || (it.val?.ts || 0) < Date.now() - LIMITS.msgMaxAgeMs){
+      if(it.val?.byUid === uid || packsMap[pid]?.owner === uid || (it.val?.ts||0) < Date.now() - LIMITS.msgMaxAgeMs){
         patch[`stickerpacks/${pid}/stickers/${it.key}`] = null;
       }
     }
     if(Object.keys(patch).length) await update(ref(db), patch);
   }catch{}
 }
-
 async function runAutoCleanup(){
   if(!uid) return;
   pruneLocalStorage();
-  const tasks = [
-    enforceActivityLimit(),
-    cleanupAllStaleTyping(),
-    cleanupStaleGeoAndPresence(),
-    cleanupOldDailyTasks(),
-    cleanupOrphans()
-  ];
+  const tasks = [enforceActivityLimit(), cleanupAllStaleTyping(), cleanupStaleGeoAndPresence(), cleanupOldDailyTasks(), cleanupOrphans()];
   if(activeCid) tasks.push(enforceMessageLimit(activeCid));
   await Promise.allSettled(tasks);
 }
-
 function startCleanupTimer(){
   clearInterval(cleanupTimer);
   setTimeout(() => { if(uid) runAutoCleanup(); }, 5000);
-  cleanupTimer = setInterval(() => {
-    if(uid && !document.hidden) runAutoCleanup();
-  }, 90000);
+  cleanupTimer = setInterval(() => { if(uid && !document.hidden) runAutoCleanup(); }, 90000);
 }
 
-/* ============ ЕЖЕДНЕВНЫЕ ЗАДАНИЯ ОТ GEMINI AI ============ */
+/* ============ ЕЖЕДНЕВНЫЕ ЗАДАНИЯ (GEMINI AI) ============ */
 async function loadOrGenerateDailyTasks(){
   const day = todayKey();
   const tRef = ref(db, `dailyTasks/${day}`);
@@ -913,13 +982,11 @@ async function loadOrGenerateDailyTasks(){
     if(currentTab === 'tasks') render();
     return;
   }
-  let generated = DEFAULT_TASKS;
-  let isAi = false;
+  let generated = DEFAULT_TASKS, isAi = false;
   try{
     const prompt = `Сгенерируй 4 коротких ежедневных задания на русском языке для мессенджера в лёгкой советской/ПМР стилистике. Верни СТРОГО JSON-массив из 4 объектов без markdown: [{"id":"t1","title":"...","key":"msgs|reacts|stickers|media","target":1-5,"rewardRub":15-60,"rewardOnr":1-5,"xp":15-40}]. Каждый key должен встречаться ровно по 1 разу: msgs, reacts, stickers, media.`;
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_KEY}`, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
+      method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ contents:[{ parts:[{ text: prompt }] }], generationConfig:{ temperature: 0.7 } })
     });
     const j = await r.json();
@@ -949,38 +1016,39 @@ async function loadOrGenerateDailyTasks(){
   if(currentTab === 'tasks') render();
 }
 
-function logActivity(text){
-  push(ref(db, 'activity'), { text: String(text).slice(0,120), ts: Date.now(), uid }).catch(()=>{});
-}
-
+function logActivity(text){ push(ref(db, 'activity'), { text: String(text).slice(0,120), ts: Date.now(), uid }).catch(()=>{}); }
 function bumpDaily(key, inc = 1){
   if(!uid || !profile) return;
   ensureDailyFresh();
   profile.daily[key] = (profile.daily[key] || 0) + inc;
   profile.stats = profile.stats || {};
   profile.stats[key] = (profile.stats[key] || 0) + inc;
-  update(ref(db, `users/${uid}`), {
-    [`daily/${key}`]: profile.daily[key],
-    [`stats/${key}`]: profile.stats[key],
-    dailyDate: todayKey()
-  }).catch(()=>{});
+  update(ref(db, `users/${uid}`), { [`daily/${key}`]: profile.daily[key], [`stats/${key}`]: profile.stats[key], dailyDate: todayKey() }).catch(()=>{});
   updateBadges();
+}
+
+/* ============ СТАРТОВЫЕ ЧАТЫ ИЗ КОРОБКИ ============ */
+async function ensureStarterChats(){
+  try{
+    const snap = await get(ref(db, 'chats'));
+    const existing = snap.val() || {};
+    const patch = {};
+    const now = Date.now();
+    for(const c of STARTER_CHATS){
+      if(!existing[c.id]){
+        patch[c.id] = { type: c.type, title: c.title, desc: c.desc, owner: uid, ts: now };
+      }
+    }
+    if(Object.keys(patch).length) await update(ref(db, 'chats'), patch);
+  }catch{}
 }
 
 /* ============ ГЕОЛОКАЦИЯ ============ */
 async function detectLocation(){
   if(!uid) return;
-  const saveLoc = (lat, lon, city) => {
-    set(ref(db, `locations/${uid}`), { lat:+lat, lon:+lon, city: city || profile?.city || '', ts: Date.now() }).catch(()=>{});
-  };
+  const saveLoc = (lat, lon, city) => set(ref(db, `locations/${uid}`), { lat:+lat, lon:+lon, city: city || profile?.city || '', ts: Date.now() }).catch(()=>{});
   if(navigator.geolocation){
-    const ok = await new Promise(res => {
-      navigator.geolocation.getCurrentPosition(
-        p => { saveLoc(p.coords.latitude, p.coords.longitude, profile?.city || ''); res(true); },
-        () => res(false),
-        { timeout: 6000, maximumAge: 300000 }
-      );
-    });
+    const ok = await new Promise(res => navigator.geolocation.getCurrentPosition(p => { saveLoc(p.coords.latitude, p.coords.longitude, profile?.city || ''); res(true); }, () => res(false), { timeout: 6000, maximumAge: 300000 }));
     if(ok) return;
   }
   const apis = [
@@ -988,46 +1056,36 @@ async function detectLocation(){
     async () => { const j = await (await fetch('https://get.geojs.io/v1/ip/geo.json')).json(); return j.latitude ? [+j.latitude, +j.longitude, j.city] : null; },
     async () => { const j = await (await fetch('https://ipapi.co/json/')).json(); return j.latitude ? [j.latitude, j.longitude, j.city] : null; }
   ];
-  for(const fn of apis){
-    try{
-      const r = await fn();
-      if(r){ saveLoc(r[0], r[1], r[2]); return; }
-    }catch{}
-  }
+  for(const fn of apis){ try{ const r = await fn(); if(r){ saveLoc(r[0], r[1], r[2]); return; } }catch{} }
 }
 
 /* ============ АВТОРИЗАЦИЯ ============ */
 $('authTabLogin').onclick = () => {
   authMode = 'login';
-  $('authTabLogin').className = 'btn sm';
-  $('authTabReg').className = 'btn sec sm';
-  $('authSubmit').textContent = 'Войти';
-  $('authErr').textContent = '';
+  $('authTabLogin').className = 'btn sm'; $('authTabReg').className = 'btn sec sm';
+  $('authSubmit').textContent = 'Войти'; $('authErr').textContent = '';
 };
 $('authTabReg').onclick = () => {
   authMode = 'reg';
-  $('authTabReg').className = 'btn sm';
-  $('authTabLogin').className = 'btn sec sm';
-  $('authSubmit').textContent = 'Создать аккаунт';
-  $('authErr').textContent = '';
+  $('authTabReg').className = 'btn sm'; $('authTabLogin').className = 'btn sec sm';
+  $('authSubmit').textContent = 'Создать аккаунт'; $('authErr').textContent = '';
 };
 $('authSubmit').onclick = async () => {
-  const nick = $('authNick').value.trim();
-  const pass = $('authPass').value;
+  const nick = $('authNick').value.trim(), pass = $('authPass').value;
   $('authErr').textContent = '';
   if(nick.length < 2 || nick.length > 24){ $('authErr').textContent = 'Ник от 2 до 24 символов'; return; }
   if(pass.length < 6){ $('authErr').textContent = 'Пароль минимум 6 символов'; return; }
-  const email = nickToEmail(nick);
   $('authSubmit').disabled = true;
   try{
     if(authMode === 'login'){
-      await signInWithEmailAndPassword(auth, email, pass);
+      await signInWithEmailAndPassword(auth, nickToEmail(nick), pass);
     }else{
-      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      const cred = await createUserWithEmailAndPassword(auth, nickToEmail(nick), pass);
       await cred.user.getIdToken(true);
       await set(ref(db, `users/${cred.user.uid}`), {
-        nick, role:'Гражданин', xp:0, rub:100, onr:5, city:'', bio:'',
+        nick, role:'Гражданин', xp:0, rub:150, onr:10, city:'', bio:'',
         dailyDate: todayKey(), daily: emptyDaily(), stats: emptyDaily(),
+        equipped: { theme:'default', frame:'none', badge:'none' },
         createdAt: Date.now()
       });
       logActivity(`${nick} вступил(а) в ПМРграм`);
@@ -1036,9 +1094,7 @@ $('authSubmit').onclick = async () => {
     $('authErr').textContent = e.code === 'auth/email-already-in-use' ? 'Этот ник уже занят'
       : e.code === 'auth/invalid-credential' ? 'Неверный ник или пароль'
       : 'Ошибка входа. Попробуй ещё раз.';
-  }finally{
-    $('authSubmit').disabled = false;
-  }
+  }finally{ $('authSubmit').disabled = false; }
 };
 $('btnLogout').onclick = () => signOut(auth);
 
@@ -1046,6 +1102,7 @@ onAuthStateChanged(auth, async user => {
   clearSubs(); clearMsgSubs(); clearInterval(cleanupTimer);
   if(!user){
     uid = null; profile = null; activeCid = null;
+    document.body.className = '';
     $('authScreen').classList.remove('hidden');
     $('app').classList.add('hidden');
     return;
@@ -1058,10 +1115,11 @@ onAuthStateChanged(auth, async user => {
   const uRef = ref(db, `users/${uid}`);
   const uSnap = await get(uRef);
   if(!uSnap.exists()){
-    const fallbackNick = ($('authNick').value.trim() || 'Товарищ').slice(0,24);
     await set(uRef, {
-      nick: fallbackNick, role:'Гражданин', xp:0, rub:100, onr:5, city:'', bio:'',
+      nick: ($('authNick').value.trim() || 'Товарищ').slice(0,24),
+      role:'Гражданин', xp:0, rub:150, onr:10, city:'', bio:'',
       dailyDate: todayKey(), daily: emptyDaily(), stats: emptyDaily(),
+      equipped: { theme:'default', frame:'none', badge:'none' },
       createdAt: Date.now()
     });
   }
@@ -1070,12 +1128,7 @@ onAuthStateChanged(auth, async user => {
   set(pRef, { online:true, ts: Date.now() }).catch(()=>{});
   onDisconnect(pRef).set({ online:false, ts: Date.now() }).catch(()=>{});
 
-  const genRef = ref(db, 'chats/general');
-  get(genRef).then(s => {
-    if(!s.exists()){
-      set(genRef, { type:'channel', title:'Площадь Республики', desc:'Главный чат ПМРграм', owner:uid, ts:Date.now() }).catch(()=>{});
-    }
-  }).catch(()=>{});
+  await ensureStarterChats();
 
   addSub(onValue(uRef, s => {
     if(!s.exists()) return;
@@ -1086,36 +1139,24 @@ onAuthStateChanged(auth, async user => {
     updateBadges();
     if(currentTab !== 'chats' || !activeCid) render();
   }));
-
   addSub(onValue(ref(db, 'users'), s => {
     usersMap = s.val() || {};
     if(currentTab === 'people' || currentTab === 'map' || (currentTab === 'chats' && !activeCid)) render();
-    else if(currentTab === 'chats' && activeCid){
-      updateChatHeaderOnly();
-      updateMessagesDom();
-      updateTypingBar();
-    }
+    else if(currentTab === 'chats' && activeCid){ updateChatHeaderOnly(); updateMessagesDom(); updateTypingBar(); }
   }));
-
   addSub(onValue(ref(db, 'presence'), s => { presenceMap = s.val() || {}; }));
   addSub(onValue(ref(db, 'locations'), s => { locationsMap = s.val() || {}; if(currentTab === 'map') updateMapMarkers(); }));
-  addSub(onValue(ref(db, 'chats'), s => {
-    chatsMap = s.val() || {};
-    if(currentTab === 'chats' && !activeCid) render();
-  }));
+  addSub(onValue(ref(db, 'chats'), s => { chatsMap = s.val() || {}; if(currentTab === 'chats' && !activeCid) render(); }));
   addSub(onValue(ref(db, 'chatmeta'), s => {
     const prev = chatmetaMap;
     chatmetaMap = s.val() || {};
     if(chatmetaLoaded){
       for(const [cid, meta] of Object.entries(chatmetaMap)){
         const last = meta?.last;
-        if(last && last.uid && last.uid !== uid && last.ts > (prev[cid]?.last?.ts || 0)){
-          if(cid !== activeCid){
-            const sender = resolveNick(last.uid, last.nick);
-            toast(`${sender}: ${String(last.text || 'вложение').slice(0,50)}`);
-            beep();
-            flashTitle(`● ${sender}`);
-          }
+        if(last && last.uid && last.uid !== uid && last.ts > (prev[cid]?.last?.ts || 0) && cid !== activeCid){
+          const sender = resolveNick(last.uid, last.nick);
+          toast(`${sender}: ${String(last.text || 'вложение').slice(0,50)}`);
+          beep(); flashTitle(`● ${sender}`);
         }
       }
     }
@@ -1123,10 +1164,7 @@ onAuthStateChanged(auth, async user => {
     updateBadges();
     if(currentTab === 'chats' && !activeCid) render();
   }));
-  addSub(onValue(ref(db, 'stickerpacks'), s => {
-    packsMap = s.val() || {};
-    if(currentTab === 'stickers') render();
-  }));
+  addSub(onValue(ref(db, 'stickerpacks'), s => { packsMap = s.val() || {}; if(currentTab === 'stickers') render(); }));
 
   loadOrGenerateDailyTasks();
   detectLocation();
@@ -1135,9 +1173,6 @@ onAuthStateChanged(auth, async user => {
   render();
 });
 
-function applyTheme(){
-  document.body.classList.toggle('theme-kremlin', !!profile?.inventory?.theme_kremlin);
-}
 function updateHud(){
   if(!profile) return;
   $('hudRub').textContent = `${profile.rub || 0} ₽`;
@@ -1153,22 +1188,18 @@ function countUnreadChats(){
     const last = meta?.last;
     if(!last || !last.ts || last.uid === uid) continue;
     const chat = chatsMap[cid];
-    if(chat?.type === 'dm' && getPeerUid(cid, chat) === null) continue;
     if(chat?.type === 'dm' && !chat.members?.[uid] && !cid.includes(uid)) continue;
     if(last.ts > (lr[cid] || 0) && cid !== activeCid) c++;
   }
   return c;
 }
 function countClaimableTasks(){
-  if(!profile || !todayTasks.length) return 0;
-  if(profile.dailyDate !== todayKey()) return 0;
-  const d = profile.daily || {};
-  const cl = profile.claimed || {};
+  if(!profile || !todayTasks.length || profile.dailyDate !== todayKey()) return 0;
+  const d = profile.daily || {}, cl = profile.claimed || {};
   return todayTasks.filter(t => (d[t.key] || 0) >= t.target && cl[t.id] !== todayKey()).length;
 }
 function updateBadges(){
-  const chatsB = countUnreadChats();
-  const tasksB = countClaimableTasks();
+  const chatsB = countUnreadChats(), tasksB = countClaimableTasks();
   document.querySelectorAll('[data-badge]').forEach(el => {
     const k = el.getAttribute('data-badge');
     const v = k === 'chats' ? chatsB : k === 'tasks' ? tasksB : 0;
@@ -1191,8 +1222,7 @@ function renderNav(){
       const next = b.getAttribute('data-tab');
       if(next === 'chats' && currentTab === 'chats' && activeCid) closeChat();
       currentTab = next;
-      renderNav();
-      render();
+      renderNav(); render();
     };
   });
   updateBadges();
@@ -1203,33 +1233,31 @@ function render(){
   const c = $('content');
   if(!profile) return;
   c.classList.toggle('chat-mode', currentTab === 'chats' && !!activeCid);
-
-  if(currentTab === 'chats'){
-    if(activeCid) renderChatView(c);
-    else renderChatsList(c);
-  }else if(currentTab === 'people'){
-    renderPeople(c);
-  }else if(currentTab === 'map'){
-    renderMap(c);
-  }else if(currentTab === 'stickers'){
-    renderStickers(c);
-  }else if(currentTab === 'tasks'){
-    renderTasks(c);
-  }else if(currentTab === 'shop'){
-    renderShop(c);
-  }else if(currentTab === 'profile'){
-    renderProfile(c);
-  }
+  if(currentTab === 'chats') activeCid ? renderChatView(c) : renderChatsList(c);
+  else if(currentTab === 'people') renderPeople(c);
+  else if(currentTab === 'map') renderMap(c);
+  else if(currentTab === 'stickers') renderStickers(c);
+  else if(currentTab === 'tasks') renderTasks(c);
+  else if(currentTab === 'shop') renderShop(c);
+  else if(currentTab === 'profile') renderProfile(c);
 }
 
 function renderChatsList(c){
-  const list = Object.entries(chatsMap)
+  // Объединяем chats и chatmeta, чтобы ни один публичный чат не потерялся
+  const merged = {};
+  for(const [cid, ch] of Object.entries(chatsMap)) merged[cid] = ch;
+  for(const [cid, m] of Object.entries(chatmetaMap)){
+    if(!merged[cid]){
+      merged[cid] = { type: cid.startsWith('dm_') ? 'dm' : 'group', title: m?.name || 'Чат', ts: m?.last?.ts || 0 };
+    }
+  }
+  const list = Object.entries(merged)
     .filter(([cid, ch]) => ch.type !== 'dm' || ch.members?.[uid] || cid.includes(uid))
     .sort((a,b) => (chatmetaMap[b[0]]?.last?.ts || b[1].ts || 0) - (chatmetaMap[a[0]]?.last?.ts || a[1].ts || 0));
   const lr = getLastReadMap();
   const html = `
     <div class="sec-title">
-      <span>Чаты и каналы</span>
+      <span>Чаты и каналы (${list.length})</span>
       <button class="btn sm" id="btnNewChat">+ Канал / группа</button>
     </div>
     <input type="text" id="chatSearch" placeholder="Поиск по чатам и собеседникам…" style="margin-bottom:8px" />
@@ -1259,60 +1287,40 @@ function renderChatsList(c){
   c.innerHTML = html;
   $('chatSearch').oninput = e => {
     const q = e.target.value.trim().toLowerCase();
-    c.querySelectorAll('[data-open-chat]').forEach(el => {
-      el.classList.toggle('hidden', !!q && !el.getAttribute('data-q').includes(q));
-    });
+    c.querySelectorAll('[data-open-chat]').forEach(el => el.classList.toggle('hidden', !!q && !el.getAttribute('data-q').includes(q)));
   };
   $('btnNewChat').onclick = () => {
     const title = prompt('Название нового канала или группы:');
     if(!title || !title.trim()) return;
     const isCh = confirm('ОК — канал, Отмена — группа');
     const id = 'c_' + Date.now();
-    set(ref(db, `chats/${id}`), {
-      type: isCh ? 'channel' : 'group',
-      title: title.trim().slice(0,40),
-      owner: uid,
-      ts: Date.now()
-    }).then(() => openChat(id));
+    set(ref(db, `chats/${id}`), { type: isCh ? 'channel' : 'group', title: title.trim().slice(0,40), owner: uid, ts: Date.now() }).then(() => openChat(id));
   };
-  c.querySelectorAll('[data-open-chat]').forEach(el => {
-    el.onclick = () => openChat(el.getAttribute('data-open-chat'));
-  });
+  c.querySelectorAll('[data-open-chat]').forEach(el => el.onclick = () => openChat(el.getAttribute('data-open-chat')));
 }
 
 function openDm(otherUid){
   if(!otherUid || otherUid === uid) return;
   const cid = dmId(uid, otherUid);
-  const peerNick = resolveNick(otherUid);
-  const ch = chatsMap[cid];
   update(ref(db, `chats/${cid}`), {
     type:'dm',
     members: { [uid]: true, [otherUid]: true },
-    nicks: { [uid]: profile?.nick || 'Товарищ', [otherUid]: peerNick },
-    ts: ch?.ts || Date.now()
+    nicks: { [uid]: profile?.nick || 'Товарищ', [otherUid]: resolveNick(otherUid) },
+    ts: chatsMap[cid]?.ts || Date.now()
   }).then(() => openChat(cid));
 }
 
 function openChat(cid){
   clearMsgSubs();
-  activeCid = cid;
-  currentTab = 'chats';
-  replyTarget = null;
-  stickerDrawerOpen = false;
-  messagesMap = {};
-  typingMap = {};
-  renderedMsgIds = new Set();
-  lastChatSig = '';
+  activeCid = cid; currentTab = 'chats';
+  replyTarget = null; stickerDrawerOpen = false;
+  messagesMap = {}; typingMap = {}; renderedMsgIds = new Set(); lastChatSig = '';
   setLastRead(cid, Date.now());
   renderNav();
 
   msgSubs.push(onValue(query(ref(db, `messages/${cid}`), orderByChild('ts'), limitToLast(LIMITS.messagesPerChat)), s => {
     messagesMap = s.val() || {};
-    if(activeCid === cid){
-      setLastRead(cid, Date.now());
-      updateMessagesDom();
-      updateBadges();
-    }
+    if(activeCid === cid){ setLastRead(cid, Date.now()); updateMessagesDom(); updateBadges(); }
   }));
   msgSubs.push(onValue(ref(db, `typing/${cid}`), s => {
     typingMap = s.val() || {};
@@ -1326,11 +1334,8 @@ function openChat(cid){
 function closeChat(){
   clearMsgSubs();
   if(activeCid && uid) remove(ref(db, `typing/${activeCid}/${uid}`)).catch(()=>{});
-  activeCid = null;
-  replyTarget = null;
-  stickerDrawerOpen = false;
-  renderNav();
-  render();
+  activeCid = null; replyTarget = null; stickerDrawerOpen = false;
+  renderNav(); render();
 }
 
 function updateChatHeaderOnly(){
@@ -1339,21 +1344,18 @@ function updateChatHeaderOnly(){
 }
 
 function renderChatView(c){
-  const ch = chatsMap[activeCid] || { type:'channel', title:'Чат' };
-  const title = getChatDisplayTitle(activeCid, ch);
+  const ch = chatsMap[activeCid] || { type:'channel', title: getChatDisplayTitle(activeCid) };
   c._lastHtml = '';
   c.innerHTML = `
     <div class="chat-head">
       <button class="btn sec sm" id="btnBackChat">←</button>
       ${getChatAvatarHtml(activeCid, ch, true)}
       <div style="flex:1;min-width:0">
-        <div id="chatHeadTitle" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(title)}</div>
+        <div id="chatHeadTitle" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(getChatDisplayTitle(activeCid, ch))}</div>
         <div class="muted" id="chatHeadSub">${ch.type === 'dm' ? (presenceMap[getPeerUid(activeCid, ch)]?.online ? 'в сети' : 'не в сети') : (ch.type === 'channel' ? 'Канал' : 'Группа')}</div>
       </div>
     </div>
-    <div class="chat-msgs" id="chatMsgs">
-      <button class="scroll-down" id="scrollDownBtn">↓</button>
-    </div>
+    <div class="chat-msgs" id="chatMsgs"><button class="scroll-down" id="scrollDownBtn">↓</button></div>
     <div class="typing-bar empty" id="typingBar">&nbsp;</div>
     <div id="replyBarWrap"></div>
     <div id="stickerDrawerWrap"></div>
@@ -1364,8 +1366,7 @@ function renderChatView(c){
       </label>
       <input type="text" id="msgInput" maxlength="2500" placeholder="Написать сообщение…" autocomplete="off" />
       <button class="btn sm" id="btnSendMsg">➤</button>
-    </div>
-  `;
+    </div>`;
   $('btnBackChat').onclick = closeChat;
   $('btnToggleStk').onclick = () => { stickerDrawerOpen = !stickerDrawerOpen; renderStickerDrawer(); };
   $('btnSendMsg').onclick = sendMessage;
@@ -1373,35 +1374,20 @@ function renderChatView(c){
   $('msgInput').oninput = onTypingInput;
   $('chatFileInput').onchange = handleChatFile;
   const box = $('chatMsgs');
-  box.onscroll = () => {
-    const dist = box.scrollHeight - box.scrollTop - box.clientHeight;
-    $('scrollDownBtn').classList.toggle('show', dist > 120);
-  };
+  box.onscroll = () => $('scrollDownBtn').classList.toggle('show', (box.scrollHeight - box.scrollTop - box.clientHeight) > 120);
   $('scrollDownBtn').onclick = () => { box.scrollTop = box.scrollHeight; };
-
-  updateMessagesDom(true);
-  updateTypingBar();
-  renderReplyBar();
-  renderStickerDrawer();
+  updateMessagesDom(true); updateTypingBar(); renderReplyBar(); renderStickerDrawer();
 }
 
 function renderReplyBar(){
-  const w = $('replyBarWrap');
-  if(!w) return;
+  const w = $('replyBarWrap'); if(!w) return;
   if(!replyTarget){ w.innerHTML = ''; return; }
-  w.innerHTML = `
-    <div class="reply-bar">
-      <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-        <b>↩ ${esc(resolveNick(replyTarget.uid, replyTarget.nick))}</b>: ${esc(replyTarget.text)}
-      </div>
-      <button class="btn sec sm" id="btnCancelReply">✕</button>
-    </div>`;
+  w.innerHTML = `<div class="reply-bar"><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>↩ ${esc(resolveNick(replyTarget.uid, replyTarget.nick))}</b>: ${esc(replyTarget.text)}</div><button class="btn sec sm" id="btnCancelReply">✕</button></div>`;
   $('btnCancelReply').onclick = () => { replyTarget = null; renderReplyBar(); };
 }
 
 function renderStickerDrawer(){
-  const w = $('stickerDrawerWrap');
-  if(!w) return;
+  const w = $('stickerDrawerWrap'); if(!w) return;
   if(!stickerDrawerOpen){ w.innerHTML = ''; return; }
   const packs = [
     { id:'builtin', name:'Республика' },
@@ -1421,18 +1407,12 @@ function renderStickerDrawer(){
       <div class="sticker-grid">
         ${items.map(s => {
           const isVid = String(s.mime||'').startsWith('video/') || /\.webm(\?|$)/i.test(s.url);
-          return `<div class="stk-cell" data-send-stk="${esc(s.url)}" data-stk-mime="${esc(s.mime||'')}">
-            ${isVid ? `<video src="${esc(s.url)}" autoplay loop muted playsinline></video>` : `<img src="${esc(s.url)}" alt="${esc(s.name||'')}" referrerpolicy="no-referrer">`}
-          </div>`;
+          return `<div class="stk-cell" data-send-stk="${esc(s.url)}" data-stk-mime="${esc(s.mime||'')}">${isVid?`<video src="${esc(s.url)}" autoplay loop muted playsinline></video>`:`<img src="${esc(s.url)}" alt="${esc(s.name||'')}" referrerpolicy="no-referrer">`}</div>`;
         }).join('') || '<div class="muted">Пак пуст</div>'}
       </div>
     </div>`;
-  w.querySelectorAll('[data-spack]').forEach(b => {
-    b.onclick = () => { activeStickerPack = b.getAttribute('data-spack'); renderStickerDrawer(); };
-  });
-  w.querySelectorAll('[data-send-stk]').forEach(el => {
-    el.onclick = () => sendSticker(el.getAttribute('data-send-stk'), el.getAttribute('data-stk-mime'));
-  });
+  w.querySelectorAll('[data-spack]').forEach(b => b.onclick = () => { activeStickerPack = b.getAttribute('data-spack'); renderStickerDrawer(); });
+  w.querySelectorAll('[data-send-stk]').forEach(el => el.onclick = () => sendSticker(el.getAttribute('data-send-stk'), el.getAttribute('data-stk-mime')));
 }
 
 function chatSignature(list){
@@ -1444,33 +1424,26 @@ function chatSignature(list){
 }
 
 function updateMessagesDom(forceScroll = false){
-  const box = $('chatMsgs');
-  if(!box) return;
+  const box = $('chatMsgs'); if(!box) return;
   const list = Object.entries(messagesMap).sort((a,b) => (a[1].ts||0) - (b[1].ts||0));
   const sig = chatSignature(list);
   if(!forceScroll && sig === lastChatSig) return;
   lastChatSig = sig;
-
   const wasNearBottom = forceScroll || (box.scrollHeight - box.scrollTop - box.clientHeight < 120);
   const btn = $('scrollDownBtn');
-  let html = '';
-  let lastDate = '', prevUid = null;
+  let html = '', lastDate = '', prevUid = null;
 
   for(const [mid, m] of list){
     const dStr = fmtDate(m.ts);
     if(dStr && dStr !== lastDate){ html += `<div class="date-sep">${esc(dStr)}</div>`; lastDate = dStr; prevUid = null; }
-    const mine = m.uid === uid;
-    const grouped = prevUid === m.uid;
-    const isNew = !renderedMsgIds.has(mid);
+    const mine = m.uid === uid, grouped = prevUid === m.uid, isNew = !renderedMsgIds.has(mid);
     renderedMsgIds.add(mid);
     const nick = resolveNick(m.uid, m.nick);
 
     let mediaHtml = '';
     if(m.sticker){
       const isVid = String(m.stickerMime||'').startsWith('video/') || /\.webm(\?|$)/i.test(m.sticker);
-      mediaHtml = isVid
-        ? `<video class="msg-sticker" src="${esc(m.sticker)}" autoplay loop muted playsinline></video>`
-        : `<img class="msg-sticker" src="${esc(m.sticker)}" referrerpolicy="no-referrer">`;
+      mediaHtml = isVid ? `<video class="msg-sticker" src="${esc(m.sticker)}" autoplay loop muted playsinline></video>` : `<img class="msg-sticker" src="${esc(m.sticker)}" referrerpolicy="no-referrer">`;
     }else if(m.image){
       mediaHtml = `<div class="msg-media"><img src="${esc(m.image)}" referrerpolicy="no-referrer"></div>`;
     }else if(m.media?.url){
@@ -1480,15 +1453,13 @@ function updateMessagesDom(forceScroll = false){
       else mediaHtml = `<div class="msg-media"><img src="${esc(m.media.url)}" referrerpolicy="no-referrer"></div>`;
     }
 
-    const rHtml = m.reactions ? Object.entries(m.reactions)
-      .filter(([,u]) => u && Object.keys(u).length > 0)
-      .map(([emoji, u]) => `<span class="react-pill ${u[uid]?'mine':''}" data-react="${esc(mid)}" data-emoji="${esc(emoji)}">${esc(emoji)} ${Object.keys(u).length}</span>`)
-      .join('') : '';
+    const rHtml = m.reactions ? Object.entries(m.reactions).filter(([,u]) => u && Object.keys(u).length > 0)
+      .map(([emoji, u]) => `<span class="react-pill ${u[uid]?'mine':''}" data-react="${esc(mid)}" data-emoji="${esc(emoji)}">${esc(emoji)} ${Object.keys(u).length}</span>`).join('') : '';
 
     html += `
       <div class="msg ${mine?'mine':''} ${grouped?'grouped':''} ${isNew?'msg-new':''}" data-mid="${esc(mid)}">
         <div class="bubble">
-          ${(!mine && !grouped) ? `<div class="msg-nick">${esc(nick)}</div>` : ''}
+          ${(!mine && !grouped) ? `<div class="msg-nick">${esc(nick)} ${getUserBadgeHtml(usersMap[m.uid])}</div>` : ''}
           ${m.replyTo ? `<div class="msg-reply"><div class="rn">↩ ${esc(resolveNick(m.replyTo.uid, m.replyTo.nick))}</div><div>${esc(m.replyTo.text)}</div></div>` : ''}
           ${mediaHtml}
           ${m.text ? `<div class="msg-text">${esc(m.text)}</div>` : ''}
@@ -1502,43 +1473,25 @@ function updateMessagesDom(forceScroll = false){
   box.innerHTML = html;
   if(btn) box.appendChild(btn);
   if(wasNearBottom) box.scrollTop = box.scrollHeight;
-
-  box.querySelectorAll('[data-react]').forEach(el => {
-    el.onclick = e => { e.stopPropagation(); toggleReaction(el.getAttribute('data-react'), el.getAttribute('data-emoji')); };
-  });
+  box.querySelectorAll('[data-react]').forEach(el => el.onclick = e => { e.stopPropagation(); toggleReaction(el.getAttribute('data-react'), el.getAttribute('data-emoji')); });
   box.querySelectorAll('.msg').forEach(el => {
     const mid = el.getAttribute('data-mid');
     el.oncontextmenu = e => { e.preventDefault(); openCtxMenu(mid, e.clientX, e.clientY); };
     let lp = null;
-    el.ontouchstart = e => {
-      const t = e.touches[0];
-      lp = setTimeout(() => openCtxMenu(mid, t.clientX, t.clientY), 420);
-    };
+    el.ontouchstart = e => { const t = e.touches[0]; lp = setTimeout(() => openCtxMenu(mid, t.clientX, t.clientY), 420); };
     el.ontouchend = el.ontouchmove = () => clearTimeout(lp);
     let lastTap = 0;
     el.ondblclick = () => toggleReaction(mid, '❤️');
-    el.addEventListener('touchend', () => {
-      const n = Date.now();
-      if(n - lastTap < 280) toggleReaction(mid, '❤️');
-      lastTap = n;
-    });
+    el.addEventListener('touchend', () => { const n = Date.now(); if(n - lastTap < 280) toggleReaction(mid, '❤️'); lastTap = n; });
   });
 }
 
 function updateTypingBar(){
-  const bar = $('typingBar');
-  if(!bar) return;
+  const bar = $('typingBar'); if(!bar) return;
   const now = Date.now();
-  const names = Object.entries(typingMap)
-    .filter(([k,v]) => k !== uid && v && (now - (v.ts||0) < LIMITS.typingStaleMs))
-    .map(([k,v]) => resolveNick(k, v.nick));
-  if(!names.length){
-    bar.classList.add('empty');
-    bar.innerHTML = '&nbsp;';
-  }else{
-    bar.classList.remove('empty');
-    bar.textContent = `${names.join(', ')} печатает…`;
-  }
+  const names = Object.entries(typingMap).filter(([k,v]) => k !== uid && v && (now - (v.ts||0) < LIMITS.typingStaleMs)).map(([k,v]) => resolveNick(k, v.nick));
+  if(!names.length){ bar.classList.add('empty'); bar.innerHTML = '&nbsp;'; }
+  else { bar.classList.remove('empty'); bar.textContent = `${names.join(', ')} печатает…`; }
 }
 
 function onTypingInput(){
@@ -1551,19 +1504,16 @@ function onTypingInput(){
 }
 
 async function sendMessage(){
-  const inp = $('msgInput');
-  const text = (inp?.value || '').trim();
+  const inp = $('msgInput'), text = (inp?.value || '').trim();
   if(!text || !activeCid || !uid) return;
   inp.value = '';
   const payload = { uid, nick: profile.nick, text: text.slice(0,2500), ts: Date.now() };
   if(replyTarget) payload.replyTo = replyTarget;
-  replyTarget = null;
-  renderReplyBar();
+  replyTarget = null; renderReplyBar();
   remove(ref(db, `typing/${activeCid}/${uid}`)).catch(()=>{});
   await push(ref(db, `messages/${activeCid}`), payload);
   await set(ref(db, `chatmeta/${activeCid}/last`), { uid, nick: profile.nick, text: text.slice(0,120), ts: payload.ts });
-  bumpDaily('msgs', 1);
-  enforceMessageLimit(activeCid);
+  bumpDaily('msgs', 1); enforceMessageLimit(activeCid);
 }
 
 async function sendSticker(url, mime){
@@ -1575,13 +1525,11 @@ async function sendSticker(url, mime){
   renderReplyBar(); renderStickerDrawer();
   await push(ref(db, `messages/${activeCid}`), payload);
   await set(ref(db, `chatmeta/${activeCid}/last`), { uid, nick: profile.nick, text: '🎭 Стикер', ts });
-  bumpDaily('stickers', 1);
-  enforceMessageLimit(activeCid);
+  bumpDaily('stickers', 1); enforceMessageLimit(activeCid);
 }
 
 async function handleChatFile(e){
-  const file = e.target.files?.[0];
-  e.target.value = '';
+  const file = e.target.files?.[0]; e.target.value = '';
   if(!file || !activeCid) return;
   toast('Загружаю файл…');
   try{
@@ -1592,24 +1540,19 @@ async function handleChatFile(e){
     replyTarget = null; renderReplyBar();
     await push(ref(db, `messages/${activeCid}`), payload);
     await set(ref(db, `chatmeta/${activeCid}/last`), { uid, nick: profile.nick, text: `📎 ${media.name}`, ts });
-    bumpDaily('media', 1);
-    enforceMessageLimit(activeCid);
-  }catch(err){
-    toast(err.message || 'Ошибка загрузки');
-  }
+    bumpDaily('media', 1); enforceMessageLimit(activeCid);
+  }catch(err){ toast(err.message || 'Ошибка загрузки'); }
 }
 
 async function toggleReaction(mid, emoji){
   if(!activeCid || !uid || !mid) return;
   const rRef = ref(db, `messages/${activeCid}/${mid}/reactions/${emoji}/${uid}`);
-  const cur = messagesMap[mid]?.reactions?.[emoji]?.[uid];
-  if(cur) await remove(rRef).catch(()=>{});
+  if(messagesMap[mid]?.reactions?.[emoji]?.[uid]) await remove(rRef).catch(()=>{});
   else { await set(rRef, true).catch(()=>{}); bumpDaily('reacts', 1); }
 }
 
 function openCtxMenu(mid, x, y){
-  const m = messagesMap[mid];
-  if(!m) return;
+  const m = messagesMap[mid]; if(!m) return;
   const menu = $('ctxMenu');
   const canDel = m.uid === uid || chatsMap[activeCid]?.owner === uid;
   menu.innerHTML = `
@@ -1624,12 +1567,7 @@ function openCtxMenu(mid, x, y){
   const hide = () => menu.classList.add('hidden');
   menu.querySelectorAll('[data-qr]').forEach(b => b.onclick = () => { toggleReaction(mid, b.getAttribute('data-qr')); hide(); });
   $('ctxReply').onclick = () => {
-    replyTarget = {
-      mid,
-      uid: m.uid,
-      nick: resolveNick(m.uid, m.nick),
-      text: (m.text || m.media?.name || 'Стикер').slice(0,120)
-    };
+    replyTarget = { mid, uid: m.uid, nick: resolveNick(m.uid, m.nick), text: (m.text || m.media?.name || 'Стикер').slice(0,120) };
     renderReplyBar(); hide(); $('msgInput')?.focus();
   };
   if($('ctxCopy')) $('ctxCopy').onclick = () => { navigator.clipboard?.writeText(m.text); toast('Скопировано'); hide(); };
@@ -1640,22 +1578,19 @@ function openCtxMenu(mid, x, y){
 /* ============ ЛЮДИ ============ */
 function renderPeople(c){
   const q = ($('peopleSearch')?.value || '').trim().toLowerCase();
-  const list = Object.entries(usersMap)
-    .filter(([k]) => k !== uid)
-    .sort((a,b) => (presenceMap[b[0]]?.online?1:0) - (presenceMap[a[0]]?.online?1:0));
+  const list = Object.entries(usersMap).filter(([k]) => k !== uid).sort((a,b) => (presenceMap[b[0]]?.online?1:0) - (presenceMap[a[0]]?.online?1:0));
   c._lastHtml = '';
   c.innerHTML = `
     <div class="sec-title"><span>Товарищи (${list.length})</span></div>
     <input type="text" id="peopleSearch" placeholder="Поиск по нику или городу…" value="${esc(q)}" style="margin-bottom:8px" />
     <div>
       ${list.map(([k,u]) => {
-        const nick = resolveNick(k, u.nick);
-        const on = !!presenceMap[k]?.online;
+        const nick = resolveNick(k, u.nick), on = !!presenceMap[k]?.online;
         return `
           <div class="list-item" data-dm-uid="${esc(k)}" data-pq="${esc((nick+' '+(u.city||'')).toLowerCase())}">
-            <div class="ava">${u.avatar?`<img src="${esc(u.avatar)}" referrerpolicy="no-referrer">`:esc(nick.slice(0,2).toUpperCase())}${on?'<span class="dot-on"></span>':''}</div>
+            <div class="ava ${getUserFrameClass(u)}">${u.avatar?`<img src="${esc(u.avatar)}" referrerpolicy="no-referrer">`:esc(nick.slice(0,2).toUpperCase())}${on?'<span class="dot-on"></span>':''}</div>
             <div class="list-body">
-              <div class="list-title">${esc(nick)} ${u.inventory?.badge_guard?'<span class="tag red">ГВАРДИЯ</span>':''}</div>
+              <div class="list-title">${esc(nick)} ${getUserBadgeHtml(u)}</div>
               <div class="list-sub">${esc(roleName(u.xp||0))}${u.city?' · '+esc(u.city):''}</div>
             </div>
             <button class="btn sec sm">Написать</button>
@@ -1663,33 +1598,21 @@ function renderPeople(c){
       }).join('') || '<div class="muted">Пока никого кроме вас.</div>'}
     </div>`;
   const inp = $('peopleSearch');
-  const applyFilter = () => {
-    const val = inp.value.trim().toLowerCase();
-    c.querySelectorAll('[data-dm-uid]').forEach(el => el.classList.toggle('hidden', !!val && !el.getAttribute('data-pq').includes(val)));
-  };
-  inp.oninput = applyFilter;
-  applyFilter();
+  const applyFilter = () => { const v = inp.value.trim().toLowerCase(); c.querySelectorAll('[data-dm-uid]').forEach(el => el.classList.toggle('hidden', !!v && !el.getAttribute('data-pq').includes(v))); };
+  inp.oninput = applyFilter; applyFilter();
   c.querySelectorAll('[data-dm-uid]').forEach(el => el.onclick = () => openDm(el.getAttribute('data-dm-uid')));
 }
 
-/* ============ КАРТА (MapLibre + OpenFreeMap) ============ */
+/* ============ КАРТА ============ */
 function renderMap(c){
   c._lastHtml = '';
   c.innerHTML = `
-    <div class="sec-title">
-      <span>Карта товарищей</span>
-      <button class="btn sec sm" id="btnRefreshGeo">Обновить гео</button>
-    </div>
+    <div class="sec-title"><span>Карта товарищей</span><button class="btn sec sm" id="btnRefreshGeo">Обновить гео</button></div>
     <div id="mapBox"></div>
     <div class="muted">Кликни по маркеру, чтобы открыть личный чат.</div>`;
   $('btnRefreshGeo').onclick = () => { detectLocation(); toast('Определяю координаты…'); };
   if(mapInstance){ mapInstance.remove(); mapInstance = null; mapMarkers = {}; }
-  mapInstance = new maplibregl.Map({
-    container: 'mapBox',
-    style: OPENFREEMAP_STYLE,
-    center: [29.629, 46.84],
-    zoom: 9
-  });
+  mapInstance = new maplibregl.Map({ container:'mapBox', style: OPENFREEMAP_STYLE, center:[29.629, 46.84], zoom:9 });
   mapInstance.on('load', updateMapMarkers);
 }
 function updateMapMarkers(){
@@ -1698,78 +1621,40 @@ function updateMapMarkers(){
   mapMarkers = {};
   for(const [k, loc] of Object.entries(locationsMap)){
     if(!loc?.lat || !loc?.lon) continue;
-    const nick = resolveNick(k);
     const el = document.createElement('div');
     el.style.cssText = 'background:#c62828;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700;border:2px solid #fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)';
-    el.textContent = nick;
+    el.textContent = resolveNick(k);
     el.onclick = () => { if(k !== uid) openDm(k); };
     mapMarkers[k] = new maplibregl.Marker({ element: el }).setLngLat([loc.lon, loc.lat]).addTo(mapInstance);
   }
 }
 
-/* ============ СТИКЕРЫ (массовая загрузка в пак) ============ */
+/* ============ СТИКЕРЫ ============ */
 function renderStickers(c){
   c._lastHtml = '';
   const packs = Object.entries(packsMap);
   c.innerHTML = `
-    <div class="sec-title">
-      <span>Стикерпаки</span>
-      <button class="btn sm" id="btnNewPack">+ Создать пак</button>
-    </div>
-    <div class="card">
-      <b>Стикеры Республики</b> <span class="tag">Встроенный</span>
-      <div class="sticker-grid" style="margin-top:8px">
-        ${BUILTIN_STICKERS.map(s => `<div class="stk-cell"><img src="${esc(s.url)}"></div>`).join('')}
-      </div>
-    </div>
-    ${profile?.inventory?.pack_gold ? `
-    <div class="card">
-      <b>Золотой резерв ОНР+ПМР</b> <span class="tag gold">Магазин</span>
-      <div class="sticker-grid" style="margin-top:8px">
-        ${GOLD_STICKERS.map(s => `<div class="stk-cell"><img src="${esc(s.url)}"></div>`).join('')}
-      </div>
-    </div>` : ''}
+    <div class="sec-title"><span>Стикерпаки</span><button class="btn sm" id="btnNewPack">+ Создать пак</button></div>
+    <div class="card"><b>Стикеры Республики</b> <span class="tag">Встроенный</span><div class="sticker-grid" style="margin-top:8px">${BUILTIN_STICKERS.map(s => `<div class="stk-cell"><img src="${esc(s.url)}"></div>`).join('')}</div></div>
+    ${profile?.inventory?.pack_gold ? `<div class="card"><b>Золотой резерв ОНР+ПМР</b> <span class="tag gold">Магазин</span><div class="sticker-grid" style="margin-top:8px">${GOLD_STICKERS.map(s => `<div class="stk-cell"><img src="${esc(s.url)}"></div>`).join('')}</div></div>` : ''}
     ${packs.map(([pid, p]) => {
       const stk = Object.values(p.stickers || {});
-      return `
-      <div class="card">
-        <div class="row">
-          <b>${esc(p.name || 'Пак')}</b> <span class="muted">(${stk.length}/${LIMITS.stickersPerPack})</span>
-          <span class="spacer"></span>
-          <label class="btn sec sm" style="cursor:pointer;margin:0">+ Файлы
-            <input type="file" multiple accept="image/*,video/webm" data-upload-pack="${esc(pid)}" class="hidden" />
-          </label>
-        </div>
-        <div class="sticker-grid" style="margin-top:8px">
-          ${stk.map(s => {
-            const isVid = String(s.mime||'').startsWith('video/') || /\.webm(\?|$)/i.test(s.url);
-            return `<div class="stk-cell">${isVid?`<video src="${esc(s.url)}" autoplay loop muted playsinline></video>`:`<img src="${esc(s.url)}" referrerpolicy="no-referrer">`}</div>`;
-          }).join('') || '<div class="muted">Добавьте png/jpg/gif/webp/webm</div>'}
-        </div>
-      </div>`;
-    }).join('')}
-  `;
+      return `<div class="card"><div class="row"><b>${esc(p.name||'Пак')}</b> <span class="muted">(${stk.length}/${LIMITS.stickersPerPack})</span><span class="spacer"></span><label class="btn sec sm" style="cursor:pointer;margin:0">+ Файлы<input type="file" multiple accept="image/*,video/webm" data-upload-pack="${esc(pid)}" class="hidden" /></label></div><div class="sticker-grid" style="margin-top:8px">${stk.map(s => { const v = String(s.mime||'').startsWith('video/') || /\.webm(\?|$)/i.test(s.url); return `<div class="stk-cell">${v?`<video src="${esc(s.url)}" autoplay loop muted playsinline></video>`:`<img src="${esc(s.url)}" referrerpolicy="no-referrer">`}</div>`; }).join('') || '<div class="muted">Добавьте png/jpg/gif/webp/webm</div>'}</div></div>`;
+    }).join('')}`;
   $('btnNewPack').onclick = () => {
-    const name = prompt('Название стикерпака:');
-    if(!name || !name.trim()) return;
-    const pid = 'p_' + Date.now();
-    set(ref(db, `stickerpacks/${pid}`), { name: name.trim().slice(0,40), owner: uid, ts: Date.now() });
+    const name = prompt('Название стикерпака:'); if(!name || !name.trim()) return;
+    set(ref(db, `stickerpacks/p_${Date.now()}`), { name: name.trim().slice(0,40), owner: uid, ts: Date.now() });
   };
   c.querySelectorAll('[data-upload-pack]').forEach(inp => {
     inp.onchange = async e => {
-      const pid = inp.getAttribute('data-upload-pack');
-      const files = Array.from(e.target.files || []);
-      e.target.value = '';
-      if(!files.length) return;
+      const pid = inp.getAttribute('data-upload-pack'), files = Array.from(e.target.files || []);
+      e.target.value = ''; if(!files.length) return;
       toast(`Загружаю ${files.length} файл(ов)…`);
       let ok = 0;
       for(const f of files){
         try{
           const media = await uploadMediaFile(f);
-          await push(ref(db, `stickerpacks/${pid}/stickers`), {
-            url: media.url, mime: media.mime, name: f.name.slice(0,40),
-            by: profile.nick, byUid: uid, ts: Date.now()
-          });
+          await push(ref(db, `stickerpacks/${pid}/stickers`), { url: media.url, mime: media.mime, name: f.name.slice(0,40), by: profile.nick, byUid: uid, ts: Date.now() });
           ok++;
         }catch{}
       }
@@ -1781,55 +1666,35 @@ function renderStickers(c){
 
 /* ============ ЗАДАНИЯ ============ */
 function renderTasks(c){
-  c._lastHtml = '';
-  ensureDailyFresh();
-  const d = profile.daily || {};
-  const cl = profile.claimed || {};
-  const tKey = todayKey();
+  c._lastHtml = ''; ensureDailyFresh();
+  const d = profile.daily || {}, cl = profile.claimed || {}, tKey = todayKey();
   c.innerHTML = `
-    <div class="sec-title">
-      <span>Ежедневные задания</span>
-      <span class="tag ${todayTasksAi?'green':''}">${todayTasksAi?'От Gemini AI':'Базовые'}</span>
-    </div>
+    <div class="sec-title"><span>Ежедневные задания</span><span class="tag ${todayTasksAi?'green':''}">${todayTasksAi?'От Gemini AI':'Базовые'}</span></div>
     ${todayTasks.map(t => {
-      const cur = Math.min(t.target, d[t.key] || 0);
-      const done = cur >= t.target;
-      const claimed = cl[t.id] === tKey;
-      return `
-      <div class="card row">
-        <div style="flex:1">
-          <div style="font-weight:700">${esc(t.title)}</div>
-          <div class="muted">Прогресс: ${cur}/${t.target} · Награда: ${t.rewardRub} ₽, ${t.rewardOnr} ◉, +${t.xp} XP</div>
-        </div>
-        ${claimed ? '<span class="tag green">Получено</span>' : done ? `<button class="btn green sm" data-claim="${esc(t.id)}">Забрать</button>` : `<span class="tag">${cur}/${t.target}</span>`}
-      </div>`;
-    }).join('') || '<div class="muted">Загружаю задания…</div>'}
-  `;
+      const cur = Math.min(t.target, d[t.key] || 0), done = cur >= t.target, claimed = cl[t.id] === tKey;
+      return `<div class="card row"><div style="flex:1"><div style="font-weight:700">${esc(t.title)}</div><div class="muted">Прогресс: ${cur}/${t.target} · Награда: ${t.rewardRub} ₽, ${t.rewardOnr} ◉, +${t.xp} XP</div></div>${claimed?'<span class="tag green">Получено</span>':done?`<button class="btn green sm" data-claim="${esc(t.id)}">Забрать</button>`:`<span class="tag">${cur}/${t.target}</span>`}</div>`;
+    }).join('') || '<div class="muted">Загружаю задания…</div>'}`;
   c.querySelectorAll('[data-claim]').forEach(b => {
     b.onclick = async () => {
-      const id = b.getAttribute('data-claim');
-      const task = todayTasks.find(x => x.id === id);
-      if(!task) return;
-      await update(ref(db, `users/${uid}`), {
-        rub: (profile.rub || 0) + task.rewardRub,
-        onr: (profile.onr || 0) + task.rewardOnr,
-        xp: (profile.xp || 0) + task.xp,
-        [`claimed/${task.id}`]: todayKey()
-      });
+      const task = todayTasks.find(x => x.id === b.getAttribute('data-claim')); if(!task) return;
+      await update(ref(db, `users/${uid}`), { rub:(profile.rub||0)+task.rewardRub, onr:(profile.onr||0)+task.rewardOnr, xp:(profile.xp||0)+task.xp, [`claimed/${task.id}`]: todayKey() });
       toast(`+${task.rewardRub} ₽ · +${task.rewardOnr} ◉`);
     };
   });
 }
 
-/* ============ МАГАЗИН ============ */
+/* ============ МАГАЗИН + ПЕРЕКЛЮЧАТЕЛЬ ============ */
 function renderShop(c){
   c._lastHtml = '';
-  const inv = profile.inventory || {};
+  const inv = profile.inventory || {}, eq = profile.equipped || {};
   c.innerHTML = `
     <div class="sec-title"><span>Магазин Республики</span></div>
+    ${renderCosmeticSwitchers()}
     <div class="grid2">
       ${SHOP_ITEMS.map(it => {
         const own = !!inv[it.id];
+        const isEquippable = it.slot === 'theme' || it.slot === 'frame' || it.slot === 'badge';
+        const active = isEquippable && eq[it.slot] === it.id;
         return `
         <div class="card">
           <div style="font-weight:700">${esc(it.name)}</div>
@@ -1837,41 +1702,48 @@ function renderShop(c){
           <div class="row">
             <b>${it.rub} ₽${it.onr?` + ${it.onr} ◉`:''}</b>
             <span class="spacer"></span>
-            ${own ? '<span class="tag green">Куплено</span>' : `<button class="btn sm" data-buy="${esc(it.id)}">Купить</button>`}
+            ${!own
+              ? `<button class="btn sm" data-buy="${esc(it.id)}">Купить</button>`
+              : isEquippable
+                ? (active ? '<span class="tag green">Выбрано</span>' : `<button class="btn sec sm" data-equip-slot="${it.slot}" data-equip-id="${it.id}">Надеть</button>`)
+                : '<span class="tag green">Куплено</span>'}
           </div>
         </div>`;
       }).join('')}
     </div>`;
+  bindCosmeticButtons(c);
   c.querySelectorAll('[data-buy]').forEach(b => {
     b.onclick = async () => {
-      const it = SHOP_ITEMS.find(x => x.id === b.getAttribute('data-buy'));
-      if(!it) return;
+      const it = SHOP_ITEMS.find(x => x.id === b.getAttribute('data-buy')); if(!it) return;
       if((profile.rub||0) < it.rub || (profile.onr||0) < it.onr){ toast('Недостаточно средств'); return; }
-      await update(ref(db, `users/${uid}`), {
+      const patch = {
         rub: (profile.rub||0) - it.rub,
         onr: (profile.onr||0) - it.onr,
         [`inventory/${it.id}`]: true
-      });
+      };
+      if(it.slot === 'theme' || it.slot === 'frame' || it.slot === 'badge'){
+        patch[`equipped/${it.slot}`] = it.id;
+      }
+      await update(ref(db, `users/${uid}`), patch);
       toast(`Куплено: ${it.name}`);
     };
   });
 }
 
-/* ============ ПРОФИЛЬ ============ */
+/* ============ ПРОФИЛЬ + ПЕРЕКЛЮЧАТЕЛЬ ============ */
 function renderProfile(c){
   c._lastHtml = '';
   c.innerHTML = `
     <div class="sec-title"><span>Профиль</span></div>
     <div class="card row" style="gap:12px">
-      <div class="ava lg">${profile.avatar?`<img src="${esc(profile.avatar)}" referrerpolicy="no-referrer">`:esc((profile.nick||'Т').slice(0,2).toUpperCase())}</div>
+      <div class="ava lg ${getUserFrameClass(profile)}">${profile.avatar?`<img src="${esc(profile.avatar)}" referrerpolicy="no-referrer">`:esc((profile.nick||'Т').slice(0,2).toUpperCase())}</div>
       <div style="flex:1">
-        <div style="font-size:16px;font-weight:700">${esc(profile.nick)} ${profile.inventory?.badge_guard?'<span class="tag red">ГВАРДИЯ</span>':''}</div>
+        <div style="font-size:16px;font-weight:700">${esc(profile.nick)} ${getUserBadgeHtml(profile)}</div>
         <div class="muted">${esc(roleName(profile.xp||0))} · ${profile.xp||0} XP</div>
-        <label class="btn sec sm" style="display:inline-block;margin-top:6px;cursor:pointer">Сменить аватар
-          <input type="file" id="avaInput" accept="image/*" class="hidden" />
-        </label>
+        <label class="btn sec sm" style="display:inline-block;margin-top:6px;cursor:pointer">Сменить аватар<input type="file" id="avaInput" accept="image/*" class="hidden" /></label>
       </div>
     </div>
+    ${renderCosmeticSwitchers()}
     <div class="card">
       <label class="lbl">Никнейм</label>
       <input type="text" id="profNick" maxlength="24" value="${esc(profile.nick)}" />
@@ -1884,29 +1756,17 @@ function renderProfile(c){
         <button class="btn sec" id="btnRunClean">Очистить старые данные</button>
       </div>
     </div>`;
+  bindCosmeticButtons(c);
   $('avaInput').onchange = async e => {
-    const f = e.target.files?.[0]; e.target.value = '';
-    if(!f) return;
-    try{
-      const url = await uploadImage(f, LIMITS.maxFallbackAvatarBytes);
-      await update(ref(db, `users/${uid}`), { avatar: url });
-      toast('Аватар обновлён');
-    }catch(err){ toast(err.message); }
+    const f = e.target.files?.[0]; e.target.value = ''; if(!f) return;
+    try{ const url = await uploadImage(f, LIMITS.maxFallbackAvatarBytes); await update(ref(db, `users/${uid}`), { avatar: url }); toast('Аватар обновлён'); }catch(err){ toast(err.message); }
   };
   $('btnSaveProf').onclick = async () => {
-    const nick = $('profNick').value.trim();
-    if(nick.length < 2){ toast('Ник минимум 2 символа'); return; }
-    await update(ref(db, `users/${uid}`), {
-      nick: nick.slice(0,24),
-      city: $('profCity').value.trim().slice(0,60),
-      bio: $('profBio').value.trim().slice(0,140)
-    });
+    const nick = $('profNick').value.trim(); if(nick.length < 2){ toast('Ник минимум 2 символа'); return; }
+    await update(ref(db, `users/${uid}`), { nick: nick.slice(0,24), city: $('profCity').value.trim().slice(0,60), bio: $('profBio').value.trim().slice(0,140) });
     toast('Профиль сохранён');
   };
-  $('btnRunClean').onclick = async () => {
-    await runAutoCleanup();
-    toast('Очистка завершена');
-  };
+  $('btnRunClean').onclick = async () => { await runAutoCleanup(); toast('Очистка завершена'); };
 }
 </script>
 </body>
